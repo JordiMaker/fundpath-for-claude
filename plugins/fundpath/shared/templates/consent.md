@@ -6,7 +6,7 @@ every call that sends something. What each line means: `${CLAUDE_PLUGIN_ROOT}/sh
 | What | Agreed | Since | Notes |
 | --- | --- | --- | --- |
 | Registration: the company's name and website, the founder's name and work email | yes / no | YYYY-MM-DD | |
-| Requests: the minimums, the scoring table, the rules and how many funds, shown before each send | yes / no | | |
+| The mandate (the minimums, the scoring table, the rules) and each request for leads (how many funds), shown before each send | yes / no | | |
 | Opinions on the funds FundPath proposed (verdict, one sentence, pursue or drop), sent with the next request | yes / no | | |
 | The rest of the history: the steps with each proposed fund and their dates | yes / no | | |
 | For the history: ask before each step, or record it without asking | ask / don't ask | | |

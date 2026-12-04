@@ -139,13 +139,15 @@ FundPath's first rule: the founder always knows the one thing they need to do to
    button with their next step. In Claude Code, which draws no page, give the founder buttons with AskUserQuestion: one
    question (the next step's title, with what is already known), and the options `next_step` lists (`next.options`: label and
    description). Never choose for them; their choice is their answer. Elsewhere, read its text to the founder in your words.
-2. Right after connecting, the next step is the process: start it without waiting to be asked. Read the company's website and
-   what you already know, draft the profile and the first request (skill `investor-targeting`), ask only what you can't find
-   (usually the round and the amount), and show it for their yes. If the story is fuzzy, `pitch-narrative` first.
+2. Right after connecting, the next step is the mandate: start it without waiting to be asked. Read the company's website and
+   what you already know, draft the profile and the mandate (skill `investor-targeting`, step 2), ask only what you can't find
+   (usually the round and the amount), show it for their yes and save it (`save_mandate`). If the story is fuzzy,
+   `pitch-narrative` first. Then FundPath's order: the funds they already talked to, once; then the loop of working the
+   pipeline, adding new leads and improving the mandate.
 3. Every FundPath answer ends with "The founder's next step": say it at the end of your reply.
-4. **The progress chart.** Every FundPath answer also carries `founderProgress`, a small text chart: which of the loop's three
-   activities is under way (shaping or reshaping the search, finding new funds, working the pipeline, the current one marked
-   ●) and the pipeline by stage as bars. When you finish a piece of work with FundPath, end your reply with it, as it is, in a
+4. **The progress chart.** Every FundPath answer also carries `founderProgress`, a small text chart: the mandate and the previous
+   contacts (✓ once done), then the loop's three activities (pipeline, new leads, mandate improvements), the current one
+   marked ●, and the pipeline by stage as bars. When you finish a piece of work with FundPath, end your reply with it, as it is, in a
    code block, then the next step.
 5. **The founder's dashboard, beside the chat.** Keep one dashboard as an artifact: where they are, the key numbers, the
    next step, the pipeline as a board by stage and one card per fund. Call `dashboard_page`: it gives a short-lived address

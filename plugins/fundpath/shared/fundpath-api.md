@@ -46,12 +46,13 @@ plugin and the guide disagree, the guide wins.
 | Tool | Sends | Gets back |
 | --- | --- | --- |
 | `guide` | `topic` | the topic's text (no key needed) |
-| `next_step` | nothing | where the founder is in the five steps, what is known about the company, and the one thing FundPath needs from them now (in the Claude app and claude.ai, drawn as a page in the chat). Every other answer ends with the same next step |
+| `next_step` | nothing | where the founder is in the five steps (the mandate, the previous contacts, then the loop: pipeline, new leads, a sharper mandate), what is known about the company, and the one thing FundPath needs from them now (in the Claude app and claude.ai, drawn as a page in the chat). Every other answer ends with the same next step |
 | `register` | `company`, `website`, `name`, `email` (the address FundPath's invitation reached), `linkedin` (optional), `acceptTerms: true` | a `registration` token; FundPath emails the founder a link (no key needed) |
 | `register_status` | `registration` | `waiting`, `confirmed` with the `key` (given once), `delivered` or `expired` (no key needed) |
 | `credits` | nothing | balance, plan, limits, today's use, prices, and the opinions waiting to give credits back, with the date |
 | `get_values` | `filter` (optional) | the values FundPath's funds use per filter, most used first |
-| `get_proposals` | `minimums`, `scoringTable`, `rules`, `count` (1–25, default 10), `opinions` (optional) | the funds (best first), `more`, the credits charged and the balance, and what happened to the opinions sent |
+| `save_mandate` | `minimums`, `scoringTable`, `rules`, `changes` (optional); or `keep: true` | the mandate saved as a new version (free), with its fields and rules; only with the founder's yes |
+| `get_proposals` | `count` (1–25, default 10), `opinions` (optional); `minimums`, `scoringTable`, `rules` only to send a mandate other than the saved one | the funds (best first), `more`, the credits charged and the balance, and what happened to the opinions sent |
 | `give_opinions` | `opinions` | what happened to them, and the balance |
 | `get_fund` | `fundId` of a proposed fund | the fund's card and its public ways in |
 | `get_updates` | nothing | each pursued fund with news: what changed, and its card |
@@ -68,7 +69,20 @@ plugin and the guide disagree, the guide wins.
 
 `report_decision` still exists for older clients. This plugin uses `give_opinions` instead, which also gives the credit back.
 
+### `save_mandate`
+
+The mandate is what FundPath looks for on the founder's behalf. Build it first, before the funds the founder already talked to;
+after each loop's leads, improve it with what they taught. Save it only with the founder's yes.
+
+- `minimums`, `scoringTable` and `rules`: as below for `get_proposals`.
+- `changes`: one line on what changed and why (for an improvement).
+- `keep: true`: the mandate stays as it is for this loop (nothing else is sent).
+- Errors: `table` (no usable field), `too_long`, `mandate` (`keep` with no mandate saved yet).
+
 ### `get_proposals`
+
+With a mandate saved, send only `count` and the `opinions`: FundPath uses the mandate. A request that brings its own table
+becomes the mandate as sent. Without a mandate the answer is `error: "mandate"`.
 
 - `minimums`: only what the rules need. `round` (Pre-seed, Seed, Series A, Series B+), `amountEur`, `revenueStatus`,
   `arrEur`, `trl`, `country`. Anything else is dropped by FundPath, so never send more.
@@ -81,7 +95,7 @@ plugin and the guide disagree, the guide wins.
   that matched and its points) and `dataVerifiedOn` (when FundPath last verified it).
 - The answer's `opinions` says which were `taken`, which were `refused` (with `error` and `message`), how many credits come
   back (`creditsBack`) and on which day (`backOn`).
-- A fund proposed once is never proposed again. If `more` is false, loosen the table or the rules before asking again.
+- A fund proposed once is never proposed again. If `more` is false, loosen the mandate with the founder (`save_mandate`) before asking again.
 
 ### An opinion
 
@@ -143,6 +157,7 @@ Every answer carries `error` and `message`. Tell the founder the message in plai
 | `limit` | Today's limit is used up: wait until tomorrow (UTC) |
 | `rate` | Too many calls this minute, only before the company is registered: wait a minute, or register |
 | `table` | The scoring table has no usable field: check the values with `get_values` |
+| `mandate` | No mandate saved yet: build it with the founder and save it with `save_mandate` (or there is none to keep) |
 | `no_email` | FundPath has no verified email for this company, so the dashboard link can't be sent: the founder asks the FundPath team |
 | `not_proposed` | That fund was not proposed to this company: only proposed funds have a card, an opinion or a history |
 | `funds` | `share_previous_contacts` got no fund with a name: send each fund's name, or `none: true` |

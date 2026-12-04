@@ -1,6 +1,6 @@
 ---
 name: investor-targeting
-description: Build a tiered, stage- and sector-fit list of investors for a founder's raise from FundPath's investor database. Writes a request by FundPath's rules with the founder (the round's minimums, a scoring table, the rules), shows it before sending, sends it with the opinions on the last funds, and tiers the funds FundPath returns. Use when a founder asks "who should I raise from", "find investors for my startup", "which funds invest in <sector> at <stage>", "give me more funds", or wants to build or qualify a fundraising target list. Never invents firms or partners, and never searches the web for funds — every fund comes from FundPath.
+description: Build a tiered, stage- and sector-fit list of investors for a founder's raise from FundPath's investor database. Builds the founder's mandate by FundPath's rules (the round's minimums, a scoring table, the rules) and saves it on their yes, asks for leads with the opinions on the last funds, tiers the funds FundPath returns, and improves the mandate after each loop. Use when a founder asks "who should I raise from", "find investors for my startup", "which funds invest in <sector> at <stage>", "give me more funds", or wants to build or qualify a fundraising target list. Never invents firms or partners, and never searches the web for funds — every fund comes from FundPath.
 allowed-tools: mcp__plugin_fundpath_fundpath__guide mcp__plugin_fundpath_fundpath__credits mcp__plugin_fundpath_fundpath__get_values
 ---
 
@@ -26,22 +26,6 @@ You do **not** have a reliable investor database in your weights. FundPath does.
   come later; for now FundPath is step one.
 - If FundPath returns few funds, say so and change the request with the founder. A short true list beats a long fabricated one.
 
-## Step 0 — The funds the founder already talked to (once, before the first request)
-
-FundPath must never propose a fund the founder has already approached. Before the first request (and whenever `next_step`
-asks for it), ask the founder which funds they already talked to:
-
-1. **A pipeline file** (a spreadsheet, a CSV, a CRM export): read it on their machine. For each fund take only its name,
-   website, status (`open`, `passed` or `no_reply`), when, and a few words on where it stands. Never people's names, emails
-   or messages.
-2. **No file:** ask them to name the funds, or say there are none.
-3. Show what you'll send in one line ("12 funds you already talked to: 3 open, 7 passed, 2 no reply; names and status only")
-   and, on their yes, call `share_previous_contacts` with `funds` and `source` (the file's name), or `none: true`. Log it in
-   `fundpath/sent-log.md`.
-4. Put the ones still `open` in the tracker (skill `pipeline-tracker`) at the stage the file shows (To contact if unknown),
-   with `Previous contact` in `notes` and the `fundId` FundPath matched, if any; their steps stay local. The others stay out
-   of play.
-
 ## Step 1 — Profile the raise (ask, don't assume)
 
 Complete `fundpath/profile.md` with the founder. If something is missing, ask.
@@ -59,7 +43,10 @@ Complete `fundpath/profile.md` with the founder. If something is missing, ask.
 Then fill the profile's **Minimums for FundPath**: `round`, `amountEur`, `revenueStatus`, `arrEur`, `trl`, `country`. These six
 facts are all FundPath receives about the company; a fact left empty only switches off the rule that needs it.
 
-## Step 2 — Build the request by FundPath's rules
+## Step 2 — Build the mandate by FundPath's rules, and save it
+
+The mandate is what FundPath looks for on the founder's behalf: the minimums, the scoring table and the rules. It comes first,
+before the funds the founder already talked to, and FundPath keeps it, so each request for leads only says how many.
 
 1. Read `guide` with topics `scoring` and `rules` (and `credits` the first time): they are FundPath's current instructions,
    with examples, and they win over this summary.
@@ -71,27 +58,45 @@ facts are all FundPath receives about the company; a fact left empty only switch
    - **the rules** (who cannot take part in this round): investor types, stages and far sectors ruled out, competitors, the
      minimum ticket as a share of the round, each with its reason.
 4. Show both to the founder as two short tables (field, what scores or rules out, why) and change them as they ask.
-5. Save what was agreed to `fundpath/request.json` (`minimums`, `scoringTable`, `rules`).
+5. On their yes, call `save_mandate` with `minimums`, `scoringTable` and `rules` (free), save the same to
+   `fundpath/request.json`, and log it in `fundpath/sent-log.md`.
 
-## Step 3 — The founder's yes, then send
+## Step 3 — The funds the founder already talked to (once, after the mandate and before the first leads)
+
+FundPath must never propose a fund the founder has already approached. Once the mandate is saved and before the first leads
+(and whenever `next_step` asks for it), ask the founder which funds they already talked to:
+
+1. **A pipeline file** (a spreadsheet, a CSV, a CRM export): read it on their machine. For each fund take only its name,
+   website, status (`open`, `passed` or `no_reply`), when, and a few words on where it stands. Never people's names, emails
+   or messages.
+2. **No file:** ask them to name the funds, or say there are none.
+3. Show what you'll send in one line ("12 funds you already talked to: 3 open, 7 passed, 2 no reply; names and status only")
+   and, on their yes, call `share_previous_contacts` with `funds` and `source` (the file's name), or `none: true`. Log it in
+   `fundpath/sent-log.md`.
+4. Put the ones still `open` in the tracker (skill `pipeline-tracker`) at the stage the file shows (To contact if unknown),
+   with `Previous contact` in `notes` and the `fundId` FundPath matched, if any; their steps stay local. The others stay out
+   of play.
+
+## Step 4 — New leads: the founder's yes, then send
 
 1. Call `credits` for the balance and today's limit.
 2. Read `fundpath/opinions-pending.json`: the opinions on funds of the last answer that were agreed with the founder (skill
    `investor-research`) and not sent yet. If funds of the last answer have no opinion yet, suggest judging them first: each
    opinion gives a credit back tomorrow.
-3. **Show the request in plain words and wait for the yes** (the format is in `shared/sharing.md`): the minimums, the table and
-   rules in one line each, how many funds, and the opinions it carries (how many fit, partly, don't). Ask for 5 to 10 funds the
-   founder will actually look at soon. Nothing else about the company is sent.
-4. On their yes (and with requests and opinions agreed in `consent.md`), call `get_proposals` with `minimums`,
-   `scoringTable`, `rules`, `count` and `opinions`.
+3. **Show the request in plain words and wait for the yes** (the format is in `shared/sharing.md`): the mandate as saved, in
+   one line, how many funds, and the opinions it carries (how many fit, partly, don't). Ask for 5 to 10 funds the founder will
+   actually look at soon. Nothing else about the company is sent.
+4. On their yes (and with requests and opinions agreed in `consent.md`), call `get_proposals` with `count` and `opinions`:
+   FundPath uses the saved mandate. (A request may still bring `minimums`, `scoringTable` and `rules`; then it becomes the
+   mandate as sent.)
 5. Read the answer's `opinions`: move the `taken` ones out of `opinions-pending.json` and mark them sent in each
    `funds/<fundId>.md`; tell the founder about any `refused` one and fix it with them.
 6. Tell the founder in one line what was sent and what came back ("Sent: the request and 8 opinions. 10 funds came back;
    8 credits return tomorrow."), and log it in `fundpath/sent-log.md`.
-7. If no fund comes back, or `more` is false, say so and loosen the table or the rules with the founder before asking again.
+7. If no fund comes back, or `more` is false, say so and loosen the mandate with the founder (Step 7) before asking again.
    `error: "credits"`: the opinions on the funds already received bring credits back tomorrow.
 
-## Step 4 — Qualify and tier
+## Step 5 — Qualify and tier
 
 For each fund that came back:
 
@@ -109,13 +114,13 @@ For each fund that came back:
 Every fund needs an opinion against the founder's mandate (skill `investor-research`) before outreach: it is how the founder
 decides, and how the credit comes back.
 
-## Step 4.5 — Sequence the outreach (don't burn your best leads first)
+## Step 5.5 — Sequence the outreach (don't burn your best leads first)
 
 Recommend running outreach in waves: start with a few Tier B firms to pressure-test the pitch and gather objections, refine,
 **then** approach Tier A with the sharpened version and your best warm intros. Hand the Tier A targets to `warm-path-finder`,
 then `warm-intro` and `cold-email`.
 
-## Step 5 — Deliver
+## Step 6 — Deliver
 
 Output a table the founder can paste into the tracker:
 
@@ -124,9 +129,22 @@ Output a table the founder can paste into the tracker:
 
 Then add:
 - **What was sent**: the request in one line, and the credits used and coming back.
-- **Next**: judge the A and B funds one by one with `investor-research`, then ask for more with the opinions.
+- **Next**: judge the A and B funds one by one with `investor-research`, then improve the mandate (Step 7).
 - **Verify-before-send reminder**: re-check each fund's current stage focus and contact preference on its own site right
   before reaching out; data older than 90 days (`dataVerifiedOn`) especially.
+
+## Step 7 — Improve the mandate after each loop's leads
+
+FundPath's loop is: work the pipeline, add new leads, improve the mandate, and back to the pipeline. Once the founder has
+judged the last leads (`next_step` says so):
+
+1. Read what they taught: the opinions and their reasons, the funds that passed and why, what moved fastest
+   (`fundpath/funds/`, the tracker, `get_history`).
+2. Propose the changes to the mandate in plain words (a field's values or points, a rule, the round or the amount), each with
+   the reason it comes from.
+3. On the founder's yes, call `save_mandate` with the new `minimums`, `scoringTable`, `rules` and `changes` (one line on what
+   changed and why), and update `fundpath/request.json`. If it stays as it is, `save_mandate` with `keep: true`.
+4. Back to the pipeline (skill `pipeline-tracker`); the next leads use the new mandate.
 
 ## Bilingual / China market (中文)
 
@@ -137,7 +155,7 @@ coverage there may be thin: say so plainly rather than filling the gap from memo
 ## Anti-patterns to refuse
 
 - Producing a list "from knowledge", or from a web search, instead of FundPath's proposals.
-- Sending FundPath anything beyond the six minimums, the table, the rules, the count and the opinions.
-- Sending a request the founder hasn't seen and agreed to.
+- Sending FundPath anything beyond the six minimums, the table, the rules (the mandate), the count and the opinions.
+- Saving a mandate or sending a request the founder hasn't seen and agreed to.
 - Guessing partner email addresses.
 - Asking for many more funds than the founder will look at soon, just to lengthen the list.

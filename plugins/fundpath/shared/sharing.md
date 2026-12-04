@@ -9,8 +9,9 @@ topic `sharing` is the server's current version of this page and wins if they di
 | What | When | Why |
 | --- | --- | --- |
 | The company and the founder: name, website, the founder's name and work email (and LinkedIn, if they give it) | once, at registration | to give the company its key |
-| The funds the founder already talked to: each one's name, website, status (open, passed, no reply), when, and a few words on where it stands; never people, emails or messages | once, before the first request, and when the founder adds some; only with their yes | so FundPath never proposes them |
-| The request: the minimums (round, amount, revenue status, ARR, technology readiness, country), the scoring table, the rules, how many funds, and the opinions on the funds of the last answer | each time funds are asked for, after the founder has seen it and said yes | to choose the funds; the opinions give the credits back |
+| The mandate: the minimums (round, amount, revenue status, ARR, technology readiness, country), the scoring table and the rules | once it is built, and after each loop when the founder improves it; only after they have seen it and said yes | so FundPath looks for the right funds on their behalf |
+| The funds the founder already talked to: each one's name, website, status (open, passed, no reply), when, and a few words on where it stands; never people, emails or messages | once, after the mandate and before the first leads, and when the founder adds some; only with their yes | so FundPath never proposes them |
+| The request: how many funds (the mandate as saved, or a new one), and the opinions on the funds of the last answer | each time funds are asked for, after the founder has seen it and said yes | to choose the funds; the opinions give the credits back |
 | The rest of the history: the steps with each fund and their dates (contacted, replied, meeting…) | only with a separate yes | a pipeline that survives a new laptop and that a co-founder's Claude can read, and news on the funds pursued |
 
 ## What never leaves the founder's machine

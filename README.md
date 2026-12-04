@@ -16,22 +16,22 @@ then registers your company with the address the invitation reached.
 
 ## Install
 
-FundPath works in the Claude desktop app, in Claude in your browser (claude.ai) and in Claude Code. In the app and the browser,
-plugins need a paid Claude plan; on a Team or Enterprise plan, your organisation's Owner may need to add the plugin and the
-connector.
+FundPath works in the Claude desktop app, in Claude in your browser (claude.ai) and in Claude Code. Using it is by invitation,
+to one work email: [ask for an invitation](https://fundpath-app.onrender.com/join).
 
-### In the Claude desktop app or in your browser (claude.ai)
+### With your invitation: two clicks (the Claude desktop app or claude.ai)
 
-1. **Add the plugin.** Customize > Plugins > Add > Add marketplace: enter `JordiMaker/fundpath-for-claude`, then add
-   **FundPath**. It brings the skills.
-2. **Add FundPath's connector.** Customize > Connectors > Add > Add custom connector: name `FundPath`, URL
-   `https://fundpath-app.onrender.com/mcp`, no sign-in.
-3. **Register.** In a new chat, say "connect me to FundPath". Your Claude explains what is shared and FundPath's terms, then
-   registers your company with the work email your invitation reached. FundPath emails you a link: press **Confirm**, and your
-   Claude shows you your key, once.
-4. **Put the key in the connector.** A connector's settings can't be edited, so replace it: in Customize > Connectors, remove
-   FundPath and add it again as in step 2, this time with your key as the request header `x-api-key` (if the dialog offers
-   **API key**, choose it and send it as `x-api-key`). Then start a new chat.
+1. **Press "Add FundPath to Claude"** in your invitation email. Claude opens its "Add custom connector" dialog with your
+   personal FundPath address filled in: press **Add**.
+2. **In a new chat, say "Connect me to FundPath".** Your Claude explains what is shared and FundPath's terms, then registers
+   your company with the address the invitation reached. There is no key to copy and no email to confirm.
+
+If the button doesn't open the dialog: Customize > Connectors > Add > Add custom connector, name `FundPath`, and the personal
+address from your email (`https://fundpath-app.onrender.com/mcp/fpl_…`), no sign-in. On a Team or Enterprise plan, your
+organisation's Owner may need to add the connector. The address is your own access to FundPath: don't share it.
+
+**Optional, for FundPath's fundraising skills** (a paid Claude plan): Customize > Plugins > Add > Add marketplace, enter
+`JordiMaker/fundpath-for-claude`, then add **FundPath**.
 
 In the desktop app, Cowork with a folder for your fundraising works best: Claude keeps its notes there. In a chat, Claude
 can't keep files between conversations, so it gives you its files to download; your history with each fund and your dashboard
@@ -44,9 +44,10 @@ stay in FundPath.
 /plugin install fundpath@amplitude-partners
 ```
 
-Then say "connect to FundPath". The `fundpath-connect` skill explains what is shared and FundPath's terms, registers your
-company, and gives you your key once. You paste the key with `/plugin configure fundpath`, then run `/reload-plugins`. The key
-lives only in the plugin's secure setting.
+When it asks for your **FundPath API key**, paste the personal code from your invitation email (`fpl_…`), then say "connect
+to FundPath": the `fundpath-connect` skill explains what is shared and FundPath's terms, and registers your company. Without
+the code, leave the key empty: the skill registers your company by the emailed confirmation and gives you a key once, which
+you paste with `/plugin configure fundpath`, then `/reload-plugins`. The key lives only in the plugin's secure setting.
 
 Then talk to Claude naturally: "help me with my pitch", "find investors for our seed", "research this fund", "my friend can
 intro me to <fund>", "write to them", "they replied", "show my pipeline".

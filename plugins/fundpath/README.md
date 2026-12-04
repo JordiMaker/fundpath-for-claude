@@ -28,17 +28,15 @@ A **warm intro beats the best cold email** — if a path exists, start there.
 The plugin is free and open. Using FundPath is by invitation, to one work email:
 [ask for an invitation](https://fundpath-app.onrender.com/join), and the FundPath team reviews each request by hand.
 
-**In the Claude desktop app or in your browser (claude.ai)** (a paid Claude plan; on Team or Enterprise, your Owner may need to
-add the plugin and the connector):
+**In the Claude desktop app or in your browser (claude.ai), in two clicks:** press **Add FundPath to Claude** in your
+invitation email, then **Add** in the dialog Claude opens (your personal address is filled in). In a new chat, say "connect me
+to FundPath": your Claude explains what is shared and the terms and registers your company, with no key to copy and no email
+to confirm. Without the button: Customize > Connectors > Add > Add custom connector, name `FundPath`, the personal address
+from your email (`https://fundpath-app.onrender.com/mcp/fpl_…`). On Team or Enterprise, your Owner may need to add it.
 
-1. Customize > Plugins > Add > Add marketplace: `JordiMaker/fundpath-for-claude`, then add **FundPath**.
-2. Customize > Connectors > Add > Add custom connector: name `FundPath`, URL `https://fundpath-app.onrender.com/mcp`, no sign-in.
-3. In a new chat, say "connect me to FundPath": your Claude registers your company with the work email FundPath's invitation
-   reached, FundPath emails you a confirmation link, and your Claude shows you your key once.
-4. In Customize > Connectors, remove FundPath and add it again as in step 2, with your key as the request header `x-api-key`.
-   Start a new chat.
-
-In the desktop app, use Cowork with a folder for your fundraising, so Claude keeps its notes there.
+The skills below come with the plugin (a paid Claude plan): Customize > Plugins > Add > Add marketplace,
+`JordiMaker/fundpath-for-claude`, then add **FundPath**. In the desktop app, use Cowork with a folder for your fundraising, so
+Claude keeps its notes there.
 
 **In Claude Code:**
 
@@ -47,9 +45,10 @@ In the desktop app, use Cowork with a folder for your fundraising, so Claude kee
 /plugin install fundpath@amplitude-partners
 ```
 
-Then say "connect to FundPath". The `fundpath-connect` skill checks the connection, registers your company with the work email
-FundPath's invitation reached (FundPath emails you a confirmation link there), and gives you your key once. You paste it with `/plugin configure fundpath`
-and run `/reload-plugins`. The key lives only in the plugin's secure setting.
+When it asks for your **FundPath API key**, paste the personal code from your invitation email (`fpl_…`), then say "connect
+to FundPath": the `fundpath-connect` skill registers your company. Without the code, the skill registers it by the emailed
+confirmation and gives you a key once, which you paste with `/plugin configure fundpath` and `/reload-plugins`. The key lives
+only in the plugin's secure setting.
 
 Then just talk to Claude naturally — "help me with my pitch", "find investors for our seed", "research this fund", "my friend
 can intro me to <fund>", "write to them", "they replied", "show my pipeline" — and the matching skill triggers.

@@ -6,12 +6,14 @@ never search the web to find funds. The web is only for reading a proposed fund'
 
 The plugin connects to FundPath's MCP server `fundpath`. In Claude Code its tools are named
 `mcp__plugin_fundpath_fundpath__<tool>`, for example `mcp__plugin_fundpath_fundpath__get_proposals`. In the Claude desktop app
-and Claude in the browser (claude.ai), they come from the **FundPath** custom connector the founder added at
-`https://fundpath-app.onrender.com/mcp`, with the key as the `x-api-key` request header: the same tools under that connector's
-name.
+and Claude in the browser (claude.ai), they come from the **FundPath** custom connector the founder added: usually with the
+personal address from their invitation email (`https://fundpath-app.onrender.com/mcp/fpl_…`), else at
+`https://fundpath-app.onrender.com/mcp` with the key as the `x-api-key` request header. The same tools, under that
+connector's name.
 
-Without a valid key, FundPath lists only `guide`, `register` and `register_status`. If those are the only FundPath tools you
-see, run the `fundpath-connect` skill before anything else.
+Without a valid key, FundPath lists only `guide`, `register` and `register_status`. Through a personal address not registered
+yet, it lists every tool and they answer `error: "register"`. In either case, run the `fundpath-connect` skill before anything
+else.
 
 ## The rulebook lives on the server
 

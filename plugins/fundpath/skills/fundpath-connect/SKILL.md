@@ -14,6 +14,9 @@ none, explains what is shared and records the founder's agreement, and prepares 
 ## 1. Check the connection
 
 1. Look at the FundPath tools you have.
+   - **Every tool, and `credits` answers `error: "register"`:** this is the founder's **personal invitation link** (the
+     invitation email's "Add FundPath to Claude" button). Read the guide (point 2), then register as in step 2, "Through the
+     personal link".
    - **Only `guide`, `register` and `register_status`:** FundPath lists only those to a robot without a valid key. There is no
      key yet, or the one set is wrong. Go to step 2.
    - **`credits` is there:** call it. A balance means the key works: tell the founder the balance and how credits work in two
@@ -21,13 +24,33 @@ none, explains what is shared and records the founder's agreement, and prepares 
    - **No FundPath tool at all, or the server doesn't answer:** it depends on where the founder uses Claude.
      - **Claude Code:** ask them to run `/mcp` and check the `fundpath` server, then `/reload-plugins`.
      - **The Claude desktop app or Claude in the browser (claude.ai):** the plugin brings the skills, and FundPath itself is
-       a custom connector they add once: **Customize > Connectors > Add > Add custom connector**, name `FundPath`, URL
-       `https://fundpath-app.onrender.com/mcp`, no sign-in. If it is there already, check it is on in this chat (the **+**
+       a custom connector they add once. The quickest way is the **Add FundPath to Claude** button in their invitation email
+       (it fills in their personal URL; they press **Add**). Without it: **Customize > Connectors > Add > Add custom
+       connector**, name `FundPath`, the personal URL from the email (`https://fundpath-app.onrender.com/mcp/fpl_…`), or
+       `https://fundpath-app.onrender.com/mcp` with no sign-in. If it is there already, check it is on in this chat (the **+**
        button, then **Connectors**), and start a new chat.
      - If it still fails, FundPath may be paused: try again later.
+   - **FundPath tools twice** (the plugin's server, without a key, and the founder's connector): use the one whose `credits`
+     answers with a balance or with `error: "register"`; that is the personal one.
 2. Read `guide` with topics `start` and `sharing`, and keep them in mind for the whole session.
 
 ## 2. No key: register the company (or use one FundPath gave)
+
+### Through the personal link
+
+When `credits` answers `error: "register"`, the connection is the founder's own invitation: there is no key to get and no
+email to confirm. Tell the founder in a few lines what registration sends (the company's name, their name, the website and
+their LinkedIn if they want; the email is the invited address), show them FundPath's terms (`guide` topic `sharing`, "The
+terms, in plain words") and let them read them. With their explicit yes, call `register` with `company`, `name`,
+`acceptTerms: true` and, if they gave them, `website` (on the invitation email's domain) and `linkedin`. Never accept the
+terms for them.
+
+- `registered`: done. Call `credits`, tell them the balance, skip step 3 and go to step 4.
+- `not_invited` with "expired": the invitation expired; the founder asks the FundPath team to send it again (the same
+  connector then works again).
+- `exists`: the company already has an account; the founder asks the FundPath team.
+
+### With the emailed confirmation
 
 Ask first whether the FundPath team already gave the founder a key. If so, go to step 3.
 

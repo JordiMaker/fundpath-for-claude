@@ -11,7 +11,7 @@
     "api_key": {
       "type": "string",
       "title": "FundPath API key",
-      "description": "Your company's FundPath key (it starts with fpk_). Leave it empty until you have one: the fundpath-connect skill registers your company and gives you the key once.",
+      "description": "Your company's FundPath key (fpk_…), or the personal code in your invitation email (fpl_…). Leave it empty until you have one: the fundpath-connect skill registers your company.",
       "sensitive": true
     }
   }

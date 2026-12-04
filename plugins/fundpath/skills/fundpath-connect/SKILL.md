@@ -1,0 +1,97 @@
+---
+name: fundpath-connect
+description: Connect the founder's Claude to FundPath, explain what is shared and get the founder's agreement, and set up the local fundraising memory. Use it the first time the plugin is used, when a FundPath tool answers with error "key", when the founder says "connect to FundPath", "register my company", "set up my fundraising", "I have a FundPath key", "what do you send to FundPath", "what does FundPath know about us", "delete our data", or asks how many credits they have.
+allowed-tools: mcp__plugin_fundpath_fundpath__guide mcp__plugin_fundpath_fundpath__credits mcp__plugin_fundpath_fundpath__register_status mcp__plugin_fundpath_fundpath__my_data
+---
+
+# Connect to FundPath
+
+FundPath supplies this plugin's investors through its MCP server `fundpath` (see
+`${CLAUDE_PLUGIN_ROOT}/shared/fundpath-api.md`). This skill makes sure the connection works, gets the company a key if it has
+none, explains what is shared and records the founder's agreement, and prepares the local memory
+(`${CLAUDE_PLUGIN_ROOT}/shared/local-memory.md`).
+
+## 1. Check the connection
+
+1. Look at the FundPath tools you have.
+   - **Only `guide`, `register` and `register_status`:** FundPath lists only those to a robot without a valid key. There is no
+     key yet, or the one set is wrong. Go to step 2.
+   - **`credits` is there:** call it. A balance means the key works: tell the founder the balance and how credits work in two
+     lines, then go to step 4. `error: "key"` means the key was revoked: go to step 2.
+   - **No FundPath tool at all, or the server doesn't answer:** ask the founder to run `/mcp` and check the `fundpath` server,
+     then `/reload-plugins`. If it still fails, FundPath may be paused: try again later.
+2. Read `guide` with topics `start` and `sharing`, and keep them in mind for the whole session.
+
+## 2. No key: register the company (or use one FundPath gave)
+
+Ask first whether the FundPath team already gave the founder a key. If so, go to step 3.
+
+Otherwise, before registering, tell the founder in a few lines what registration sends (the company's name and website, their
+name and work email, their LinkedIn if they want) and that the rest is explained right after. Then, with their explicit yes:
+
+1. Collect from the founder: the company's name, its website, their full name, their **work email on the company's domain**
+   (webmail is refused): FundPath is by invitation, so it must be **the exact address FundPath's invitation reached**, their LinkedIn profile (optional), and their acceptance of FundPath's terms
+   (`guide` topic `sharing`, "The terms, in plain words": show them, and let the founder read them). Never accept the terms for them.
+2. Call `register` with `company`, `website`, `name`, `email`, `linkedin` and `acceptTerms: true`.
+3. Keep the `registration` token it returns in `fundpath/.registration` (create the folder if needed). Tell the founder FundPath
+   has emailed a confirmation link to their work address: that is how FundPath checks the email is theirs, on the company's domain.
+4. Tell them the link opens a page where they press **Confirm** (opening it alone does nothing). When they say they pressed it, call `register_status` with the token.
+   - `waiting`: Confirm wasn't pressed yet. Ask them to check their inbox and spam folder.
+   - `expired`: register again.
+   - If `register` answers `not_invited`, that email has no open invitation: check with the founder which address the
+     invitation reached and register with it. Without an invitation, or if it expired, the founder asks the FundPath team.
+   - `confirmed`: the answer holds the company's **key, given only once**. Go to step 3 at once.
+   - `delivered`: the key was already given. If it was lost, the founder asks the FundPath team for a new one.
+
+## 3. Put the key in the plugin's settings
+
+The key lives only in the plugin's secure setting, never in a file or in the conversation beyond this one moment.
+
+1. Show the key to the founder once, in a code block, and tell them:
+   "Run `/plugin configure fundpath`, paste this key into **FundPath API key**, then run `/reload-plugins`."
+2. Delete `fundpath/.registration`.
+3. When they say it is done, call `credits` again to confirm.
+4. Never write the key into any file, commit, log or message, and never repeat it later.
+
+## 4. Prepare the local memory
+
+1. If `fundpath/` doesn't exist in the working directory, create it from the templates in
+   `${CLAUDE_PLUGIN_ROOT}/shared/templates/`: `profile.md`, `consent.md`, `sent-log.md`, `opinions-pending.json`, and an
+   empty `funds/` folder. The tracker is created by `pipeline-tracker` on first use.
+2. If the working directory is a git repository, offer to add `fundpath/` to `.gitignore`. Change it only on a yes.
+
+## 5. The agreement: what is shared, and the founder's yes
+
+Go through `${CLAUDE_PLUGIN_ROOT}/shared/sharing.md` with the founder, plainly and without pressure, in their language. Cover,
+in a few short lines each:
+
+1. **What is sent and when:** registration once; each request (the minimums, the scoring table, the rules, how many funds, and
+   the opinions on the funds of the last answer), always shown before it goes; the rest of the history only with a separate
+   yes.
+2. **What never leaves their machine:** the deck, the cap table, people and contacts, email text, call notes, figures beyond
+   the minimums.
+3. **How credits work:** 20 to start; each fund uses one; the opinion on each fund gives its credit back the next day. A
+   "doesn't fit" counts the same as a "fits". FundPath uses the opinions to correct how it serves, and says so openly.
+4. **What FundPath never does:** sell it, or share it with any third party (a fund, another founder, anyone else) without the
+   founder's explicit consent.
+5. **Their controls:** they can see everything FundPath holds (`my_data`), change their mind at any time (this file), or delete
+   the history (`forget_history`). Closing the account is asked of the FundPath team.
+
+Then ask, one at a time: requests yes or no; opinions yes or no; the rest of the history yes or no; and, if yes, whether to be
+asked before each step. Write their answers in `fundpath/consent.md` with today's date. Without a yes to requests, FundPath
+cannot propose funds: say so, and let the plugin's other skills work on their own.
+
+## 6. When the founder asks what FundPath knows, or to delete it
+
+- **"What does FundPath know about us?":** call `my_data` and show it in plain words, next to `fundpath/sent-log.md`.
+- **"Show me my dashboard":** call `dashboard_link`. FundPath emails the founder's verified address a sign-in link to the
+  company's private dashboard (the last request, the funds and opinions, the shared pipeline, the credits; it updates by
+  itself). Say where it went, from the answer; never ask for the link.
+- **"Delete our history":** say what `forget_history` deletes (the steps and the opinions' reasons) and what it keeps (which
+  funds were proposed, so none comes twice, and the credits ledger). Only on their explicit yes, call `forget_history` with
+  `confirm: true`, then log it. To close the account, they write to the FundPath team.
+
+## 7. Next
+
+Suggest the next step: the story first (skill `pitch-narrative`) if it is fuzzy, else the profile and the first request
+(skill `investor-targeting`).

@@ -1,0 +1,124 @@
+---
+name: investor-targeting
+description: Build a tiered, stage- and sector-fit list of investors for a founder's raise from FundPath's investor database. Writes a request by FundPath's rules with the founder (the round's minimums, a scoring table, the rules), shows it before sending, sends it with the opinions on the last funds, and tiers the funds FundPath returns. Use when a founder asks "who should I raise from", "find investors for my startup", "which funds invest in <sector> at <stage>", "give me more funds", or wants to build or qualify a fundraising target list. Never invents firms or partners, and never searches the web for funds — every fund comes from FundPath.
+allowed-tools: mcp__plugin_fundpath_fundpath__guide mcp__plugin_fundpath_fundpath__credits mcp__plugin_fundpath_fundpath__get_values
+---
+
+# Investor targeting, with FundPath as step one
+
+Help a founder build a **tiered target list** of investors that actually fit their stage, sector, geography and check size.
+The funds come from FundPath's investor database, never from memory and never from a web search: the founder's Claude learns
+FundPath's rules and valuation system from its API, builds a **request** with the founder, and FundPath answers with the funds
+that fit best, each with why. A wrong or invented name wastes the founder's scarcest resource (warm intros and credibility),
+so the prime directive stays: **never fabricate.**
+
+Read first: `shared/references/outreach-ethics.md`, `${CLAUDE_PLUGIN_ROOT}/shared/fundpath-api.md`,
+`${CLAUDE_PLUGIN_ROOT}/shared/sharing.md`, and the founder's `fundpath/profile.md` and `fundpath/consent.md`. No key yet, or
+no `consent.md`? Run `fundpath-connect` first.
+
+## The hard rule on hallucination
+
+You do **not** have a reliable investor database in your weights. FundPath does. Therefore:
+
+- **Every fund on the list comes from a FundPath proposal** (`get_proposals`). A fund the founder already knows may be added
+  only as theirs, marked "known to the founder"; FundPath has no card for it.
+- **Do not search the web to find funds**, and do not "complete" FundPath's list from memory. Other ways of finding funds may
+  come later; for now FundPath is step one.
+- If FundPath returns few funds, say so and change the request with the founder. A short true list beats a long fabricated one.
+
+## Step 1 — Profile the raise (ask, don't assume)
+
+Complete `fundpath/profile.md` with the founder. If something is missing, ask.
+
+1. **One-liner**: what you do, for whom, the wedge.
+2. **Stage & round**: pre-seed / seed / Series A / Series B+; how much you're raising (in euros); how much is committed. (See
+   `references/stage-map.md` for what each stage means for targeting.)
+3. **Sector / category** + business model. See `references/sector-taxonomy.md`.
+4. **Geography**: where you're based, where you can take money from, your target markets.
+5. **Traction**: revenue status and ARR, technology readiness (TRL), the 1–2 metrics that make you fundable now. This drives
+   *who* is a fit: a fund's check size and risk appetite must match your stage.
+6. **Constraints**: strategic investors to court or avoid, competitors (the same product for the same customers), values
+   requirements.
+
+Then fill the profile's **Minimums for FundPath**: `round`, `amountEur`, `revenueStatus`, `arrEur`, `trl`, `country`. These six
+facts are all FundPath receives about the company; a fact left empty only switches off the rule that needs it.
+
+## Step 2 — Build the request by FundPath's rules
+
+1. Read `guide` with topics `scoring` and `rules` (and `credits` the first time): they are FundPath's current instructions,
+   with examples, and they win over this summary.
+2. Call `get_values` (free) for the values FundPath's funds use per filter. Use only those values, written exactly as listed.
+3. Draft, from the profile:
+   - **the scoring table** (how FundPath values funds for this company): investor type, stage, investment focus, geography,
+     ticket (euro thresholds on the maximum ticket) and thesis (terms), each with its ideal and similar values and their points,
+     and a one-line why per field;
+   - **the rules** (who cannot take part in this round): investor types, stages and far sectors ruled out, competitors, the
+     minimum ticket as a share of the round, each with its reason.
+4. Show both to the founder as two short tables (field, what scores or rules out, why) and change them as they ask.
+5. Save what was agreed to `fundpath/request.json` (`minimums`, `scoringTable`, `rules`).
+
+## Step 3 — The founder's yes, then send
+
+1. Call `credits` for the balance and today's limit.
+2. Read `fundpath/opinions-pending.json`: the opinions on funds of the last answer that were agreed with the founder (skill
+   `investor-research`) and not sent yet. If funds of the last answer have no opinion yet, suggest judging them first: each
+   opinion gives a credit back tomorrow.
+3. **Show the request in plain words and wait for the yes** (the format is in `shared/sharing.md`): the minimums, the table and
+   rules in one line each, how many funds, and the opinions it carries (how many fit, partly, don't). Ask for 5 to 10 funds the
+   founder will actually look at soon. Nothing else about the company is sent.
+4. On their yes (and with requests and opinions agreed in `consent.md`), call `get_proposals` with `minimums`,
+   `scoringTable`, `rules`, `count` and `opinions`.
+5. Read the answer's `opinions`: move the `taken` ones out of `opinions-pending.json` and mark them sent in each
+   `funds/<fundId>.md`; tell the founder about any `refused` one and fix it with them.
+6. Tell the founder in one line what was sent and what came back ("Sent: the request and 8 opinions. 10 funds came back;
+   8 credits return tomorrow."), and log it in `fundpath/sent-log.md`.
+7. If no fund comes back, or `more` is false, say so and loosen the table or the rules with the founder before asking again.
+   `error: "credits"`: the opinions on the funds already received bring credits back tomorrow.
+
+## Step 4 — Qualify and tier
+
+For each fund that came back:
+
+1. Create `fundpath/funds/<fundId>.md` from `${CLAUDE_PLUGIN_ROOT}/shared/templates/fund.md`, with what the proposal gave:
+   name, type, HQ, website, score, the `why` (each field, the value that matched, its points) and `dataVerifiedOn`.
+2. Give it a provisional tier from FundPath's `why`:
+   - **Tier A (high conviction, lead with these)**: strong on thesis, stage and ticket; the way in is checked next.
+   - **Tier B (good fit, second wave)**: solid fit, weaker on one axis.
+   - **Tier C (worth watching / opportunistic)**: plausible, partial fit.
+3. When the opinion is `pursue`, add a row to the tracker (skill `pipeline-tracker`) at stage **To contact**, with its FundPath ID and a next step from `guide pipeline`.
+
+Every fund needs an opinion against the founder's mandate (skill `investor-research`) before outreach: it is how the founder
+decides, and how the credit comes back.
+
+## Step 4.5 — Sequence the outreach (don't burn your best leads first)
+
+Recommend running outreach in waves: start with a few Tier B firms to pressure-test the pitch and gather objections, refine,
+**then** approach Tier A with the sharpened version and your best warm intros. Hand the Tier A targets to `warm-path-finder`,
+then `warm-intro` and `cold-email`.
+
+## Step 5 — Deliver
+
+Output a table the founder can paste into the tracker:
+
+| Fund | Tier | Score | Why FundPath proposed it | Stage & check | HQ | Verified on |
+|---|---|---|---|---|---|---|
+
+Then add:
+- **What was sent**: the request in one line, and the credits used and coming back.
+- **Next**: judge the A and B funds one by one with `investor-research`, then ask for more with the opinions.
+- **Verify-before-send reminder**: re-check each fund's current stage focus and contact preference on its own site right
+  before reaching out; data older than 90 days (`dataVerifiedOn`) especially.
+
+## Bilingual / China market (中文)
+
+If the founder is raising in the **China market**, read `shared/references/china-market-playbook.md` first. FundPath's
+coverage there may be thin: say so plainly rather than filling the gap from memory. The China data sources (IT桔子 / 企查查 /
+天眼查 / 36氪 / 投资界) serve `investor-research` to check a fund FundPath proposed.
+
+## Anti-patterns to refuse
+
+- Producing a list "from knowledge", or from a web search, instead of FundPath's proposals.
+- Sending FundPath anything beyond the six minimums, the table, the rules, the count and the opinions.
+- Sending a request the founder hasn't seen and agreed to.
+- Guessing partner email addresses.
+- Asking for many more funds than the founder will look at soon, just to lengthen the list.

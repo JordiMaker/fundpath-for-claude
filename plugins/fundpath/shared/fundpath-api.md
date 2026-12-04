@@ -1,0 +1,137 @@
+# The FundPath API, as this plugin uses it
+
+FundPath is step one for finding investors. Every fund you recommend, judge or write to comes from a FundPath proposal
+(`get_proposals`) or is one the founder already knows. Never recommend a fund, a partner or a ticket size from memory, and
+never search the web to find funds. The web is only for reading a proposed fund's own website and its recent news.
+
+The plugin connects to FundPath's MCP server `fundpath`. In Claude Code its tools are named
+`mcp__plugin_fundpath_fundpath__<tool>`, for example `mcp__plugin_fundpath_fundpath__get_proposals`.
+
+Without a valid key, FundPath lists only `guide`, `register` and `register_status`. If those are the only FundPath tools you
+see, run the `fundpath-connect` skill before anything else.
+
+## The rulebook lives on the server
+
+Before working on a topic, read it with `guide`. The guide is FundPath's current rulebook, with today's numbers. If this
+plugin and the guide disagree, the guide wins.
+
+| Topic | Read it before |
+| --- | --- |
+| `start` | the first session, and when something fails |
+| `sharing` | explaining to the founder what is sent, what never is, and why |
+| `credits` | asking for funds, or when the balance is low |
+| `scoring` | writing or changing the scoring table |
+| `rules` | writing or changing the rules |
+| `judging` | judging a proposed fund and writing the opinion |
+| `pipeline` | planning ways in, messages and follow-ups |
+| `history` | recording a step with a fund, or reading the history back |
+
+## Credits: the opinion on each fund pays for the next
+
+- A registered company starts with 20 credits. Each fund proposed uses 1. At most 20 funds a day.
+- The first opinion on each proposed fund gives its credit back **the next day (UTC)**, once per fund. A robot that gives its
+  opinions gets 20 funds every day; one that doesn't runs out after its first 20.
+- "Doesn't fit" gives the credit back just as "fits" does. Only honest opinions help the founder: FundPath uses them to
+  correct how it serves.
+- Nothing else costs or earns credits: the guide, the values, the cards, the news and the history are free. Buying credits is
+  not offered.
+
+## The tools
+
+| Tool | Sends | Gets back |
+| --- | --- | --- |
+| `guide` | `topic` | the topic's text (no key needed) |
+| `register` | `company`, `website`, `name`, `email` (the address FundPath's invitation reached), `linkedin` (optional), `acceptTerms: true` | a `registration` token; FundPath emails the founder a link (no key needed) |
+| `register_status` | `registration` | `waiting`, `confirmed` with the `key` (given once), `delivered` or `expired` (no key needed) |
+| `credits` | nothing | balance, plan, limits, today's use, prices, and the opinions waiting to give credits back, with the date |
+| `get_values` | `filter` (optional) | the values FundPath's funds use per filter, most used first |
+| `get_proposals` | `minimums`, `scoringTable`, `rules`, `count` (1–25, default 10), `opinions` (optional) | the funds (best first), `more`, the credits charged and the balance, and what happened to the opinions sent |
+| `give_opinions` | `opinions` | what happened to them, and the balance |
+| `get_fund` | `fundId` of a proposed fund | the fund's card and its public ways in |
+| `get_updates` | nothing | each pursued fund with news: what changed, and its card |
+| `contribute` | `kind`, `fundId`, `on` (YYYY-MM-DD), `text`, `url` (optional) | the step as recorded (`id`), and a note |
+| `get_history` | `fundId` (optional) | each proposed fund with its opinion, its steps, its last step and the days since |
+| `withdraw_step` | `id` | the step withdrawn |
+| `my_data` | nothing | everything FundPath holds on the company |
+| `dashboard_link` | nothing | FundPath emails the founder's verified address a sign-in link to the company's private dashboard; the answer says where it went (masked) |
+| `forget_history` | `confirm: true` | the history deleted |
+
+`report_decision` still exists for older clients. This plugin uses `give_opinions` instead, which also gives the credit back.
+
+### `get_proposals`
+
+- `minimums`: only what the rules need. `round` (Pre-seed, Seed, Series A, Series B+), `amountEur`, `revenueStatus`,
+  `arrEur`, `trl`, `country`. Anything else is dropped by FundPath, so never send more.
+- `scoringTable`: `{ "fields": [ … ] }`, written with the founder (guide `scoring`), with values from `get_values`.
+- `rules`: `{ "filters": [ … ], "typesOut", "stagesOut", "farSectors", "competitors", "minTicketShareOfRound", "alsoIn" }`
+  (guide `rules`).
+- `opinions`: the founder's opinions on the funds of the last answer that were not sent yet (see below). FundPath takes them
+  first, then charges the new funds.
+- Each fund comes with `fundId`, `name`, `type`, `hq`, `website`, `score` (0–100), `points`, `why` (each field, the value
+  that matched and its points) and `dataVerifiedOn` (when FundPath last verified it).
+- The answer's `opinions` says which were `taken`, which were `refused` (with `error` and `message`), how many credits come
+  back (`creditsBack`) and on which day (`backOn`).
+- A fund proposed once is never proposed again. If `more` is false, loosen the table or the rules before asking again.
+
+### An opinion
+
+```json
+{ "fundId": "801", "verdict": "fits", "reason": "Seed climate fund in Spain, ticket covers a third of our round.", "decision": "pursue" }
+```
+
+- `verdict`: `fits`, `partly` or `no_fit`, against the founder's mandate (their round and what they need).
+- `reason`: one sentence of at least four words on why. Empty or repeated reasons are refused.
+- `decision`: `pursue` or `drop`. A pursued fund gets news (`get_updates`); a dropped one is never proposed again.
+- Only for a fund FundPath proposed to this company. The first opinion on a fund gives its credit back; a later one updates
+  the opinion but gives nothing.
+
+### `get_fund`
+
+The card of a fund FundPath proposed to this company: `type`, `hq`, `website`, `stages`, `sectors`, `geography`,
+`investsAbroad`, `ticket` (`minEur`, `maxEur`, `words`), `thesis`, `description`, `status`, `lastInvestment`, `roles` (leads or
+follows), `dataVerifiedOn`, and `waysIn`:
+
+- `forms`: the fund's own forms for founders;
+- `addresses`: the addresses the fund publishes, with their `kind` (pitch, general…) and the page they are on;
+- `contactPage` and `linkedinPage`;
+- `whatTheyAsk`: how the fund says founders should approach it, in its own words, with the page (or null);
+- `checkedOn`: when these ways in were collected.
+
+The card names no person. Find the right person on the fund's own team page (skill `warm-path-finder`).
+
+### `contribute`: a step of the history
+
+Only with the founder's yes in `fundpath/consent.md`, only what happened, with the date it happened, and only for a fund
+FundPath proposed. It earns no credits. Kinds: `contacted`, `replied`, `deck_sent`, `meeting`, `nda`, `data_room`,
+`due_diligence`, `committed`, `passed` (with the fund's reason in `text`). Never put people's names, email text, the deck or
+the terms in `text`. A wrong step is withdrawn with `withdraw_step`.
+
+### `dashboard_link`: the founder's dashboard
+
+When the founder asks to see their dashboard. FundPath emails a sign-in link to the company's verified address, never to
+you: it works once, for 30 minutes, and opens a private page on FundPath with the last request's scoring table and rules,
+the funds proposed with their points and opinions, the pipeline from the shared history (each next step and its date) and
+the credits. The page updates by itself. Tell the founder where the link went; at most 5 links an hour (`limit`).
+
+### `my_data` and `forget_history`
+
+`my_data` shows the founder everything FundPath holds on the company: the company and the founder, the keys (by prefix), the
+funds proposed, the opinions, the steps and the credits. `forget_history` (with `confirm: true`, only on the founder's explicit
+request) deletes the steps and the opinions' reasons. FundPath keeps which funds were proposed, so none comes twice, and the
+credits ledger. To close the account, the founder writes to the FundPath team.
+
+## When something fails
+
+Every answer carries `error` and `message`. Tell the founder the message in plain words.
+
+| `error` | What to do |
+| --- | --- |
+| `key` | No key, or a wrong one: run the `fundpath-connect` skill |
+| `not_invited` | FundPath is by invitation, to one email: register with the exact address the invitation reached; without one, or if it expired, the founder asks the FundPath team |
+| `credits` | The balance is used up: send the opinions on the funds already received; their credits come back the next day |
+| `limit` | Today's limit is used up: wait until tomorrow (UTC) |
+| `rate` | Too many calls this minute: wait a minute |
+| `table` | The scoring table has no usable field: check the values with `get_values` |
+| `no_email` | FundPath has no verified email for this company, so the dashboard link can't be sent: the founder asks the FundPath team |
+| `not_proposed` | That fund was not proposed to this company: only proposed funds have a card, an opinion or a history |
+| `paused` | FundPath has paused its API: try again later |

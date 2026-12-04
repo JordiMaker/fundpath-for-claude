@@ -1,0 +1,18 @@
+{
+  "name": "fundpath",
+  "displayName": "FundPath",
+  "version": "1.0.0",
+  "description": "Founder-led fundraising with your own Claude: fundraising-skills (pitch, warm paths, warm intros, cold email, calls, pipeline), with FundPath's investor database as step one. Your Claude builds a request by FundPath's rules, FundPath returns the funds that fit, and, if you agree, keeps your history with each fund.",
+  "author": { "name": "Amplitude Partners" },
+  "homepage": "https://fundpath-app.onrender.com",
+  "license": "MIT",
+  "keywords": ["fundraising", "startups", "investors", "venture-capital", "cold-email", "warm-intro", "pipeline", "fundpath"],
+  "userConfig": {
+    "api_key": {
+      "type": "string",
+      "title": "FundPath API key",
+      "description": "Your company's FundPath key (it starts with fpk_). Leave it empty until you have one: the fundpath-connect skill registers your company and gives you the key once.",
+      "sensitive": true
+    }
+  }
+}

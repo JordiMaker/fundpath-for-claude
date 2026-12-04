@@ -1,0 +1,28 @@
+# The founder's local memory
+
+The FundPath skills keep the raise in a `fundpath/` folder in the founder's working directory, on their machine. Read the
+files a step needs before you act, and update them after. FundPath sees only what `shared/sharing.md` lists.
+
+```
+fundpath/
+  profile.md                the company, the round, the minimums, and who signs the messages
+  consent.md                what the founder agreed to send to FundPath, with dates
+  request.json              the last request sent: minimums, scoringTable, rules
+  opinions-pending.json     opinions agreed with the founder and not sent yet (a JSON list)
+  funds/<fundId>.md         one file per fund: FundPath's card, the research, the opinion, the ways in, the conversation
+  fundraising-pipeline.csv  the tracker (skill pipeline-tracker)
+  sent-log.md               every call that sent something to FundPath: date, tool, what was sent, credits
+```
+
+Start from the templates in `${CLAUDE_PLUGIN_ROOT}/shared/templates/` the first time (skill `fundpath-connect`).
+
+## Rules
+
+- **Private by default.** If the working directory is a git repository, suggest adding `fundpath/` to `.gitignore`, and ask
+  before you change it.
+- **No secrets.** Never write the FundPath key, a password or a registration token that is no longer needed into these files.
+- **Dates as YYYY-MM-DD.** Every row and every entry carries the date it happened.
+- **One source of truth per fact.** The stage of a fund lives in the tracker; its story lives in `funds/<fundId>.md`.
+- **Log what leaves.** Each call that sends something to FundPath (`register`, `get_proposals`, `give_opinions`,
+  `contribute`, `withdraw_step`, `forget_history`) gets a line in `sent-log.md` with what was sent and the credits it moved.
+  The founder can read exactly what FundPath knows, and `my_data` shows it from FundPath's side.

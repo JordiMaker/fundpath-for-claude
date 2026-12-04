@@ -1,7 +1,7 @@
 ---
 name: fundpath-connect
 description: Connect the founder's Claude to FundPath, explain what is shared and get the founder's agreement, and set up the local fundraising memory. Use it the first time the plugin is used, when a FundPath tool answers with error "key", when the founder says "connect to FundPath", "register my company", "set up my fundraising", "I have a FundPath key", "what do you send to FundPath", "what does FundPath know about us", "delete our data", or asks how many credits they have.
-allowed-tools: AskUserQuestion mcp__plugin_fundpath_fundpath__guide mcp__plugin_fundpath_fundpath__next_step mcp__plugin_fundpath_fundpath__credits mcp__plugin_fundpath_fundpath__register_status mcp__plugin_fundpath_fundpath__my_data mcp__plugin_fundpath_fundpath__show_pipeline mcp__plugin_fundpath_fundpath__fund_cards
+allowed-tools: AskUserQuestion mcp__plugin_fundpath_fundpath__guide mcp__plugin_fundpath_fundpath__next_step mcp__plugin_fundpath_fundpath__credits mcp__plugin_fundpath_fundpath__register_status mcp__plugin_fundpath_fundpath__my_data mcp__plugin_fundpath_fundpath__show_pipeline mcp__plugin_fundpath_fundpath__fund_cards mcp__plugin_fundpath_fundpath__dashboard_page
 ---
 
 # Connect to FundPath
@@ -147,7 +147,13 @@ FundPath's first rule: the founder always knows the one thing they need to do to
    activities is under way (shaping or reshaping the search, finding new funds, working the pipeline, the current one marked
    ●) and the pipeline by stage as bars. When you finish a piece of work with FundPath, end your reply with it, as it is, in a
    code block, then the next step.
-5. **Two buttons, always there once the pipeline has funds:** **See my pipeline** (call `show_pipeline` and draw the board
-   with your local tracker, skill `pipeline-tracker`) and **See the fund cards** (call `fund_cards` and show one card per fund,
-   with what `fundpath/funds/<fundId>.md` adds). In Claude Code, offer them in the same AskUserQuestion as the step's options:
-   `next.options` already lists them, four at most.
+5. **The founder's dashboard, beside the chat.** Keep one dashboard as an artifact: where they are, the key numbers, the
+   next step, the pipeline as a board by stage and one card per fund. Call `dashboard_page`: it gives a short-lived address
+   and one command that downloads the page into `fundpath/dashboard.html` (the page never passes through you). Publish the
+   file as an artifact with your artifact tool, titled as the answer says, and write its id in `fundpath/dashboard.json`.
+   After every run that changes the pipeline (every answer says so), download it again and update that same artifact before
+   you end. Without an artifact tool, `open fundpath/dashboard.html`. In claude.ai or the Claude app, `inline: true`.
+6. **Two buttons, always there once the pipeline has funds:** **See my pipeline** and **See the fund cards**. Both update
+   and open the dashboard: its board and its cards. In Claude Code, offer them in the same AskUserQuestion as the step's
+   options: `next.options` already lists them, four at most. Where no page can be shown, `show_pipeline` and `fund_cards`
+   give the same in text.

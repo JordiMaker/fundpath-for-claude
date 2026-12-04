@@ -11,6 +11,8 @@ fundpath/
   opinions-pending.json     opinions agreed with the founder and not sent yet (a JSON list)
   funds/<fundId>.md         one file per fund: FundPath's card, the research, the opinion, the ways in, the conversation
   fundraising-pipeline.csv  the tracker (skill pipeline-tracker)
+  dashboard.html            the founder's dashboard, downloaded from FundPath (dashboard_page) and shown as an artifact
+  dashboard.json            the dashboard artifact's id, so the same one is updated every time
   sent-log.md               every call that sent something to FundPath: date, tool, what was sent, credits
 ```
 

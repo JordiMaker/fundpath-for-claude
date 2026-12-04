@@ -61,6 +61,7 @@ plugin and the guide disagree, the guide wins.
 | `share_previous_contacts` | `funds` (each `name`, `website`, `status`: open, passed or no_reply, `when`, `outcome`), `source` (the file's name); or `none: true` | what was kept, which funds FundPath recognised (it never proposes them) and which are still open (they go into the pipeline) |
 | `show_pipeline` | nothing | the pipeline as FundPath sees it (the founder's dashboard): every fund by stage with your opinion, its last step, its next step and date, and the funds they were already talking to; `text` is a board ready to show (the button "See my pipeline") |
 | `fund_cards` | `fundIds` (optional, 25 at most) | one card per fund in the pipeline (or those asked for): who they are, why they fit, ticket, stages, thesis, your opinion, the timeline, the next step and the ways in; `text` is ready to show (the button "See the fund cards") |
+| `dashboard_page` | `inline` (optional) | the founder's dashboard as one page to keep as an artifact beside the chat: a short-lived address and the command that downloads it into `fundpath/dashboard.html`; with `inline: true`, the HTML itself |
 | `my_data` | nothing | everything FundPath holds on the company |
 | `dashboard_link` | nothing | FundPath emails the founder's verified address a sign-in link to the company's private dashboard; the answer says where it went (masked) |
 | `forget_history` | `confirm: true` | the history deleted |
@@ -140,7 +141,7 @@ Every answer carries `error` and `message`. Tell the founder the message in plai
 | `not_invited` | FundPath is by invitation, to one email: register with the exact address the invitation reached; without one, or if it expired, the founder asks the FundPath team |
 | `credits` | The balance is used up: send the opinions on the funds already received; their credits come back the next day |
 | `limit` | Today's limit is used up: wait until tomorrow (UTC) |
-| `rate` | Too many calls this minute: wait a minute |
+| `rate` | Too many calls this minute, only before the company is registered: wait a minute, or register |
 | `table` | The scoring table has no usable field: check the values with `get_values` |
 | `no_email` | FundPath has no verified email for this company, so the dashboard link can't be sent: the founder asks the FundPath team |
 | `not_proposed` | That fund was not proposed to this company: only proposed funds have a card, an opinion or a history |

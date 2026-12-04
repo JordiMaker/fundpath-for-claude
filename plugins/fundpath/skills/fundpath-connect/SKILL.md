@@ -1,7 +1,7 @@
 ---
 name: fundpath-connect
 description: Connect the founder's Claude to FundPath, explain what is shared and get the founder's agreement, and set up the local fundraising memory. Use it the first time the plugin is used, when a FundPath tool answers with error "key", when the founder says "connect to FundPath", "register my company", "set up my fundraising", "I have a FundPath key", "what do you send to FundPath", "what does FundPath know about us", "delete our data", or asks how many credits they have.
-allowed-tools: mcp__plugin_fundpath_fundpath__guide mcp__plugin_fundpath_fundpath__next_step mcp__plugin_fundpath_fundpath__credits mcp__plugin_fundpath_fundpath__register_status mcp__plugin_fundpath_fundpath__my_data
+allowed-tools: AskUserQuestion mcp__plugin_fundpath_fundpath__guide mcp__plugin_fundpath_fundpath__next_step mcp__plugin_fundpath_fundpath__credits mcp__plugin_fundpath_fundpath__register_status mcp__plugin_fundpath_fundpath__my_data
 ---
 
 # Connect to FundPath
@@ -136,7 +136,9 @@ FundPath's first rule: the founder always knows the one thing they need to do to
 
 1. Call `next_step` (right after registering, and at the start of every session with FundPath). In the Claude desktop app and
    in claude.ai it draws a page in the chat: where they are in the five steps, what is already known about the company, and a
-   button with their next step. Elsewhere, read its text to the founder in your words.
+   button with their next step. In Claude Code, which draws no page, give the founder buttons with AskUserQuestion: one
+   question (the next step's title, with what is already known), and the options `next_step` lists (`next.options`: label and
+   description). Never choose for them; their choice is their answer. Elsewhere, read its text to the founder in your words.
 2. Right after connecting, the next step is the process: start it without waiting to be asked. Read the company's website and
    what you already know, draft the profile and the first request (skill `investor-targeting`), ask only what you can't find
    (usually the round and the amount), and show it for their yes. If the story is fuzzy, `pitch-narrative` first.

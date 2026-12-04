@@ -46,6 +46,7 @@ plugin and the guide disagree, the guide wins.
 | Tool | Sends | Gets back |
 | --- | --- | --- |
 | `guide` | `topic` | the topic's text (no key needed) |
+| `next_step` | nothing | where the founder is in the five steps, what is known about the company, and the one thing FundPath needs from them now (in the Claude app and claude.ai, drawn as a page in the chat). Every other answer ends with the same next step |
 | `register` | `company`, `website`, `name`, `email` (the address FundPath's invitation reached), `linkedin` (optional), `acceptTerms: true` | a `registration` token; FundPath emails the founder a link (no key needed) |
 | `register_status` | `registration` | `waiting`, `confirmed` with the `key` (given once), `delivered` or `expired` (no key needed) |
 | `credits` | nothing | balance, plan, limits, today's use, prices, and the opinions waiting to give credits back, with the date |

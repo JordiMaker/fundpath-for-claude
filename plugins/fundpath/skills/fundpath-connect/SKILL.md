@@ -1,7 +1,7 @@
 ---
 name: fundpath-connect
 description: Connect the founder's Claude to FundPath, explain what is shared and get the founder's agreement, and set up the local fundraising memory. Use it the first time the plugin is used, when a FundPath tool answers with error "key", when the founder says "connect to FundPath", "register my company", "set up my fundraising", "I have a FundPath key", "what do you send to FundPath", "what does FundPath know about us", "delete our data", or asks how many credits they have.
-allowed-tools: mcp__plugin_fundpath_fundpath__guide mcp__plugin_fundpath_fundpath__credits mcp__plugin_fundpath_fundpath__register_status mcp__plugin_fundpath_fundpath__my_data
+allowed-tools: mcp__plugin_fundpath_fundpath__guide mcp__plugin_fundpath_fundpath__next_step mcp__plugin_fundpath_fundpath__credits mcp__plugin_fundpath_fundpath__register_status mcp__plugin_fundpath_fundpath__my_data
 ---
 
 # Connect to FundPath
@@ -130,7 +130,14 @@ cannot propose funds: say so, and let the plugin's other skills work on their ow
   funds were proposed, so none comes twice, and the credits ledger). Only on their explicit yes, call `forget_history` with
   `confirm: true`, then log it. To close the account, they write to the FundPath team.
 
-## 7. Next
+## 7. Next: the founder is never lost
 
-Suggest the next step: the story first (skill `pitch-narrative`) if it is fuzzy, else the profile and the first request
-(skill `investor-targeting`).
+FundPath's first rule: the founder always knows the one thing they need to do to move forward. End every reply with it.
+
+1. Call `next_step` (right after registering, and at the start of every session with FundPath). In the Claude desktop app and
+   in claude.ai it draws a page in the chat: where they are in the five steps, what is already known about the company, and a
+   button with their next step. Elsewhere, read its text to the founder in your words.
+2. Right after connecting, the next step is the process: start it without waiting to be asked. Read the company's website and
+   what you already know, draft the profile and the first request (skill `investor-targeting`), ask only what you can't find
+   (usually the round and the amount), and show it for their yes. If the story is fuzzy, `pitch-narrative` first.
+3. Every FundPath answer ends with "The founder's next step": say it at the end of your reply.

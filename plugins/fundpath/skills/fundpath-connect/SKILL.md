@@ -42,8 +42,9 @@ When `credits` answers `error: "register"`, the connection is the founder's own 
 email to confirm. Tell the founder in a few lines what registration sends (the company's name, their name, the website and
 their LinkedIn if they want; the email is the invited address), show them FundPath's terms (`guide` topic `sharing`, "The
 terms, in plain words") and let them read them. With their explicit yes, call `register` with `company`, `name`,
-`acceptTerms: true` and, if they gave them, `website` (on the invitation email's domain) and `linkedin`. Never accept the
-terms for them.
+`acceptTerms: true` and, if they gave them, `website` (on the invitation email's domain) and `linkedin`. If `register`
+answers `error: "website"`, the invitation is to a personal address: ask the founder for the company's own website and send
+it. Never accept the terms for them.
 
 - `registered`: done. Call `credits`, tell them the balance, skip step 3 and go to step 4.
 - `not_invited` with "expired": the invitation expired; the founder asks the FundPath team to send it again (the same

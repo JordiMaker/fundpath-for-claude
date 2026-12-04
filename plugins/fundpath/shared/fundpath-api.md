@@ -59,6 +59,8 @@ plugin and the guide disagree, the guide wins.
 | `get_history` | `fundId` (optional) | each proposed fund with its opinion, its steps, its last step and the days since |
 | `withdraw_step` | `id` | the step withdrawn |
 | `share_previous_contacts` | `funds` (each `name`, `website`, `status`: open, passed or no_reply, `when`, `outcome`), `source` (the file's name); or `none: true` | what was kept, which funds FundPath recognised (it never proposes them) and which are still open (they go into the pipeline) |
+| `show_pipeline` | nothing | the pipeline as FundPath sees it (the founder's dashboard): every fund by stage with your opinion, its last step, its next step and date, and the funds they were already talking to; `text` is a board ready to show (the button "See my pipeline") |
+| `fund_cards` | `fundIds` (optional, 25 at most) | one card per fund in the pipeline (or those asked for): who they are, why they fit, ticket, stages, thesis, your opinion, the timeline, the next step and the ways in; `text` is ready to show (the button "See the fund cards") |
 | `my_data` | nothing | everything FundPath holds on the company |
 | `dashboard_link` | nothing | FundPath emails the founder's verified address a sign-in link to the company's private dashboard; the answer says where it went (masked) |
 | `forget_history` | `confirm: true` | the history deleted |

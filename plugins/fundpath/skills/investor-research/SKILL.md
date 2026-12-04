@@ -1,7 +1,7 @@
 ---
 name: investor-research
 description: Deep-dive due diligence on a single investor FundPath proposed, before a founder reaches out or takes a meeting, ending in the founder's opinion of the fund against their mandate (fits, partly, no fit; pursue or drop). Use when a founder says "research <fund/partner>", "tell me about <investor>", "should we pursue <fund>", "should I take money from <fund>", "what's <partner>'s thesis", is prepping for an investor call, or after new proposals arrive. Starts from FundPath's card, then the fund's own site and news — sourced, never invented.
-allowed-tools: mcp__plugin_fundpath_fundpath__guide mcp__plugin_fundpath_fundpath__get_fund
+allowed-tools: mcp__plugin_fundpath_fundpath__guide mcp__plugin_fundpath_fundpath__get_fund mcp__plugin_fundpath_fundpath__fund_cards
 ---
 
 # Investor research (single-firm diligence)

@@ -1,7 +1,7 @@
 ---
 name: fundpath-connect
 description: Connect the founder's Claude to FundPath, explain what is shared and get the founder's agreement, and set up the local fundraising memory. Use it the first time the plugin is used, when a FundPath tool answers with error "key", when the founder says "connect to FundPath", "register my company", "set up my fundraising", "I have a FundPath key", "what do you send to FundPath", "what does FundPath know about us", "delete our data", or asks how many credits they have.
-allowed-tools: AskUserQuestion mcp__plugin_fundpath_fundpath__guide mcp__plugin_fundpath_fundpath__next_step mcp__plugin_fundpath_fundpath__credits mcp__plugin_fundpath_fundpath__register_status mcp__plugin_fundpath_fundpath__my_data
+allowed-tools: AskUserQuestion mcp__plugin_fundpath_fundpath__guide mcp__plugin_fundpath_fundpath__next_step mcp__plugin_fundpath_fundpath__credits mcp__plugin_fundpath_fundpath__register_status mcp__plugin_fundpath_fundpath__my_data mcp__plugin_fundpath_fundpath__show_pipeline mcp__plugin_fundpath_fundpath__fund_cards
 ---
 
 # Connect to FundPath
@@ -143,3 +143,11 @@ FundPath's first rule: the founder always knows the one thing they need to do to
    what you already know, draft the profile and the first request (skill `investor-targeting`), ask only what you can't find
    (usually the round and the amount), and show it for their yes. If the story is fuzzy, `pitch-narrative` first.
 3. Every FundPath answer ends with "The founder's next step": say it at the end of your reply.
+4. **The progress chart.** Every FundPath answer also carries `founderProgress`, a small text chart: which of the loop's three
+   activities is under way (shaping or reshaping the search, finding new funds, working the pipeline, the current one marked
+   ●) and the pipeline by stage as bars. When you finish a piece of work with FundPath, end your reply with it, as it is, in a
+   code block, then the next step.
+5. **Two buttons, always there once the pipeline has funds:** **See my pipeline** (call `show_pipeline` and draw the board
+   with your local tracker, skill `pipeline-tracker`) and **See the fund cards** (call `fund_cards` and show one card per fund,
+   with what `fundpath/funds/<fundId>.md` adds). In Claude Code, offer them in the same AskUserQuestion as the step's options:
+   `next.options` already lists them, four at most.

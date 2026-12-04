@@ -1,7 +1,7 @@
 ---
 name: pipeline-tracker
 description: Run a fundraise like a sales pipeline — track every investor conversation, its stage, the next action, and follow-up timing in a simple file-based CRM on the founder's machine, and, if the founder agreed, keep each fund's relationship history in FundPath so it survives a new laptop and a co-founder's Claude sees the same pipeline. Use when a founder says "track my fundraising", "set up an investor CRM", "who do I need to follow up with", "update my pipeline", "they replied", "we had a call with <fund>", "<fund> passed", or wants to manage investor outreach and momentum.
-allowed-tools: mcp__plugin_fundpath_fundpath__guide mcp__plugin_fundpath_fundpath__get_history mcp__plugin_fundpath_fundpath__get_updates
+allowed-tools: mcp__plugin_fundpath_fundpath__guide mcp__plugin_fundpath_fundpath__get_history mcp__plugin_fundpath_fundpath__get_updates mcp__plugin_fundpath_fundpath__show_pipeline mcp__plugin_fundpath_fundpath__fund_cards
 ---
 
 # Fundraising pipeline tracker
@@ -51,6 +51,17 @@ says:
    writing rules.
 5. **Watch the funnel**: counts by stage. When the funds in play fall below the founder's number, offer to ask FundPath for
    more (`investor-targeting`, with the opinions on the funds already received).
+6. **End with the progress chart**: FundPath's `founderProgress` (in every answer), as it is, in a code block, then the next
+   step.
+
+## The two buttons
+
+- **See my pipeline**: draw the board by stage from `fundpath/fundraising-pipeline.csv`, each fund with its next step and its
+  date; call `show_pipeline` for FundPath's side (the funds it proposed, the opinions, the shared steps) and add any fund the
+  local file is missing. Without a local file (a new machine, a co-founder), `show_pipeline` is the board.
+- **See the fund cards**: call `fund_cards` (all the funds in play, or the `fundIds` the founder names) and show one card per
+  fund: who they are, why they fit, the founder's opinion, the timeline, the next step and the ways in, plus what
+  `fundpath/funds/<fundId>.md` adds (people found, messages, notes). Never send those local notes to FundPath.
 
 ## The relationship history in FundPath
 

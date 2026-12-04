@@ -26,6 +26,22 @@ You do **not** have a reliable investor database in your weights. FundPath does.
   come later; for now FundPath is step one.
 - If FundPath returns few funds, say so and change the request with the founder. A short true list beats a long fabricated one.
 
+## Step 0 — The funds the founder already talked to (once, before the first request)
+
+FundPath must never propose a fund the founder has already approached. Before the first request (and whenever `next_step`
+asks for it), ask the founder which funds they already talked to:
+
+1. **A pipeline file** (a spreadsheet, a CSV, a CRM export): read it on their machine. For each fund take only its name,
+   website, status (`open`, `passed` or `no_reply`), when, and a few words on where it stands. Never people's names, emails
+   or messages.
+2. **No file:** ask them to name the funds, or say there are none.
+3. Show what you'll send in one line ("12 funds you already talked to: 3 open, 7 passed, 2 no reply; names and status only")
+   and, on their yes, call `share_previous_contacts` with `funds` and `source` (the file's name), or `none: true`. Log it in
+   `fundpath/sent-log.md`.
+4. Put the ones still `open` in the tracker (skill `pipeline-tracker`) at the stage the file shows (To contact if unknown),
+   with `Previous contact` in `notes` and the `fundId` FundPath matched, if any; their steps stay local. The others stay out
+   of play.
+
 ## Step 1 — Profile the raise (ask, don't assume)
 
 Complete `fundpath/profile.md` with the founder. If something is missing, ask.
@@ -85,7 +101,10 @@ For each fund that came back:
    - **Tier A (high conviction, lead with these)**: strong on thesis, stage and ticket; the way in is checked next.
    - **Tier B (good fit, second wave)**: solid fit, weaker on one axis.
    - **Tier C (worth watching / opportunistic)**: plausible, partial fit.
-3. When the opinion is `pursue`, add a row to the tracker (skill `pipeline-tracker`) at stage **To contact**, with its FundPath ID and a next step from `guide pipeline`.
+3. **Every fund proposed goes into the tracker at once** (skill `pipeline-tracker`), at stage **Proposed**, with its FundPath
+   ID and the next step "Judge it with the founder". Do this as soon as `get_proposals` answers, before judging.
+4. The opinion moves it: with `pursue`, to **To contact** with a next step from `guide pipeline`; with `drop`, remove its row
+   (the opinion stays in `funds/<fundId>.md`).
 
 Every fund needs an opinion against the founder's mandate (skill `investor-research`) before outreach: it is how the founder
 decides, and how the credit comes back.

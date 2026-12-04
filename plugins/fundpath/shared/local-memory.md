@@ -35,6 +35,6 @@ to the next, so:
 - **No secrets.** Never write the FundPath key, a password or a registration token that is no longer needed into these files.
 - **Dates as YYYY-MM-DD.** Every row and every entry carries the date it happened.
 - **One source of truth per fact.** The stage of a fund lives in the tracker; its story lives in `funds/<fundId>.md`.
-- **Log what leaves.** Each call that sends something to FundPath (`register`, `get_proposals`, `give_opinions`,
-  `contribute`, `withdraw_step`, `forget_history`) gets a line in `sent-log.md` with what was sent and the credits it moved.
+- **Log what leaves.** Each call that sends something to FundPath (`register`, `share_previous_contacts`, `get_proposals`,
+  `give_opinions`, `contribute`, `withdraw_step`, `forget_history`) gets a line in `sent-log.md` with what was sent and the credits it moved.
   The founder can read exactly what FundPath knows, and `my_data` shows it from FundPath's side.

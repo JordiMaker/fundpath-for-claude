@@ -58,6 +58,7 @@ plugin and the guide disagree, the guide wins.
 | `contribute` | `kind`, `fundId`, `on` (YYYY-MM-DD), `text`, `url` (optional) | the step as recorded (`id`), and a note |
 | `get_history` | `fundId` (optional) | each proposed fund with its opinion, its steps, its last step and the days since |
 | `withdraw_step` | `id` | the step withdrawn |
+| `share_previous_contacts` | `funds` (each `name`, `website`, `status`: open, passed or no_reply, `when`, `outcome`), `source` (the file's name); or `none: true` | what was kept, which funds FundPath recognised (it never proposes them) and which are still open (they go into the pipeline) |
 | `my_data` | nothing | everything FundPath holds on the company |
 | `dashboard_link` | nothing | FundPath emails the founder's verified address a sign-in link to the company's private dashboard; the answer says where it went (masked) |
 | `forget_history` | `confirm: true` | the history deleted |
@@ -122,8 +123,9 @@ the credits. The page updates by itself. Tell the founder where the link went; a
 ### `my_data` and `forget_history`
 
 `my_data` shows the founder everything FundPath holds on the company: the company and the founder, the keys (by prefix), the
-funds proposed, the opinions, the steps and the credits. `forget_history` (with `confirm: true`, only on the founder's explicit
-request) deletes the steps and the opinions' reasons. FundPath keeps which funds were proposed, so none comes twice, and the
+funds proposed, the opinions, the steps, the funds they had already talked to, and the credits. `forget_history` (with
+`confirm: true`, only on the founder's explicit request) deletes the steps, the opinions' reasons and the funds they had
+already talked to (which could then be proposed). FundPath keeps which funds were proposed, so none comes twice, and the
 credits ledger. To close the account, the founder writes to the FundPath team.
 
 ## When something fails
@@ -140,4 +142,6 @@ Every answer carries `error` and `message`. Tell the founder the message in plai
 | `table` | The scoring table has no usable field: check the values with `get_values` |
 | `no_email` | FundPath has no verified email for this company, so the dashboard link can't be sent: the founder asks the FundPath team |
 | `not_proposed` | That fund was not proposed to this company: only proposed funds have a card, an opinion or a history |
+| `funds` | `share_previous_contacts` got no fund with a name: send each fund's name, or `none: true` |
+| `none` | `none: true`, but FundPath already holds funds the founder talked to: send more with `funds`; `my_data` lists them |
 | `paused` | FundPath has paused its API: try again later |

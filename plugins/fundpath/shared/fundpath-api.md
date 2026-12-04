@@ -33,7 +33,7 @@ plugin and the guide disagree, the guide wins.
 
 ## Credits: the opinion on each fund pays for the next
 
-- A registered company starts with 20 credits. Each fund proposed uses 1. At most 20 funds a day.
+- A registered company starts with 20 credits. Each fund proposed uses 1. No daily limit: as many funds as the credits pay for (guide credits has today's numbers).
 - The first opinion on each proposed fund gives its credit back **the next day (UTC)**, once per fund. A robot that gives its
   opinions gets 20 funds every day; one that doesn't runs out after its first 20.
 - "Doesn't fit" gives the credit back just as "fits" does. Only honest opinions help the founder: FundPath uses them to

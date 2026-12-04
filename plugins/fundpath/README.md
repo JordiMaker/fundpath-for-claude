@@ -28,7 +28,19 @@ A **warm intro beats the best cold email** — if a path exists, start there.
 The plugin is free and open. Using FundPath is by invitation, to one work email:
 [ask for an invitation](https://fundpath-app.onrender.com/join), and the FundPath team reviews each request by hand.
 
-In Claude Code:
+**In the Claude desktop app or in your browser (claude.ai)** (a paid Claude plan; on Team or Enterprise, your Owner may need to
+add the plugin and the connector):
+
+1. Customize > Plugins > Add > Add marketplace: `JordiMaker/fundpath-for-claude`, then add **FundPath**.
+2. Customize > Connectors > Add > Add custom connector: name `FundPath`, URL `https://fundpath-app.onrender.com/mcp`, no sign-in.
+3. In a new chat, say "connect me to FundPath": your Claude registers your company with the work email FundPath's invitation
+   reached, FundPath emails you a confirmation link, and your Claude shows you your key once.
+4. In Customize > Connectors, remove FundPath and add it again as in step 2, with your key as the request header `x-api-key`.
+   Start a new chat.
+
+In the desktop app, use Cowork with a folder for your fundraising, so Claude keeps its notes there.
+
+**In Claude Code:**
 
 ```
 /plugin marketplace add JordiMaker/fundpath-for-claude

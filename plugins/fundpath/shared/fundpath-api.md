@@ -5,7 +5,10 @@ FundPath is step one for finding investors. Every fund you recommend, judge or w
 never search the web to find funds. The web is only for reading a proposed fund's own website and its recent news.
 
 The plugin connects to FundPath's MCP server `fundpath`. In Claude Code its tools are named
-`mcp__plugin_fundpath_fundpath__<tool>`, for example `mcp__plugin_fundpath_fundpath__get_proposals`.
+`mcp__plugin_fundpath_fundpath__<tool>`, for example `mcp__plugin_fundpath_fundpath__get_proposals`. In the Claude desktop app
+and Claude in the browser (claude.ai), they come from the **FundPath** custom connector the founder added at
+`https://fundpath-app.onrender.com/mcp`, with the key as the `x-api-key` request header: the same tools under that connector's
+name.
 
 Without a valid key, FundPath lists only `guide`, `register` and `register_status`. If those are the only FundPath tools you
 see, run the `fundpath-connect` skill before anything else.

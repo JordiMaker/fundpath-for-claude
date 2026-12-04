@@ -18,8 +18,13 @@ none, explains what is shared and records the founder's agreement, and prepares 
      key yet, or the one set is wrong. Go to step 2.
    - **`credits` is there:** call it. A balance means the key works: tell the founder the balance and how credits work in two
      lines, then go to step 4. `error: "key"` means the key was revoked: go to step 2.
-   - **No FundPath tool at all, or the server doesn't answer:** ask the founder to run `/mcp` and check the `fundpath` server,
-     then `/reload-plugins`. If it still fails, FundPath may be paused: try again later.
+   - **No FundPath tool at all, or the server doesn't answer:** it depends on where the founder uses Claude.
+     - **Claude Code:** ask them to run `/mcp` and check the `fundpath` server, then `/reload-plugins`.
+     - **The Claude desktop app or Claude in the browser (claude.ai):** the plugin brings the skills, and FundPath itself is
+       a custom connector they add once: **Customize > Connectors > Add > Add custom connector**, name `FundPath`, URL
+       `https://fundpath-app.onrender.com/mcp`, no sign-in. If it is there already, check it is on in this chat (the **+**
+       button, then **Connectors**), and start a new chat.
+     - If it still fails, FundPath may be paused: try again later.
 2. Read `guide` with topics `start` and `sharing`, and keep them in mind for the whole session.
 
 ## 2. No key: register the company (or use one FundPath gave)
@@ -33,7 +38,8 @@ name and work email, their LinkedIn if they want) and that the rest is explained
    (webmail is refused): FundPath is by invitation, so it must be **the exact address FundPath's invitation reached**, their LinkedIn profile (optional), and their acceptance of FundPath's terms
    (`guide` topic `sharing`, "The terms, in plain words": show them, and let the founder read them). Never accept the terms for them.
 2. Call `register` with `company`, `website`, `name`, `email`, `linkedin` and `acceptTerms: true`.
-3. Keep the `registration` token it returns in `fundpath/.registration` (create the folder if needed). Tell the founder FundPath
+3. Keep the `registration` token it returns in `fundpath/.registration` (create the folder if needed; in a chat without a
+   folder, keep it in mind for this conversation only). Tell the founder FundPath
    has emailed a confirmation link to their work address: that is how FundPath checks the email is theirs, on the company's domain.
 4. Tell them the link opens a page where they press **Confirm** (opening it alone does nothing). When they say they pressed it, call `register_status` with the token.
    - `waiting`: Confirm wasn't pressed yet. Ask them to check their inbox and spam folder.
@@ -43,17 +49,26 @@ name and work email, their LinkedIn if they want) and that the rest is explained
    - `confirmed`: the answer holds the company's **key, given only once**. Go to step 3 at once.
    - `delivered`: the key was already given. If it was lost, the founder asks the FundPath team for a new one.
 
-## 3. Put the key in the plugin's settings
+## 3. Put the key where Claude keeps it
 
-The key lives only in the plugin's secure setting, never in a file or in the conversation beyond this one moment.
+The key lives only in Claude's secure settings (the plugin's setting, or the connector's), never in a file or in the
+conversation beyond this one moment.
 
-1. Show the key to the founder once, in a code block, and tell them:
-   "Run `/plugin configure fundpath`, paste this key into **FundPath API key**, then run `/reload-plugins`."
-2. Delete `fundpath/.registration`.
-3. When they say it is done, call `credits` again to confirm.
+1. Show the key to the founder once, in a code block, and tell them where it goes:
+   - **Claude Code:** "Run `/plugin configure fundpath`, paste this key into **FundPath API key**, then run `/reload-plugins`."
+   - **The Claude desktop app or Claude in the browser:** "A connector's settings can't be edited, so replace it: in
+     **Customize > Connectors**, remove **FundPath**, then **Add > Add custom connector** again with the name `FundPath` and
+     the URL `https://fundpath-app.onrender.com/mcp`, and this time the key as the request header `x-api-key` (if the dialog
+     offers **API key**, choose it and send it as `x-api-key`). Then start a new chat and say: *connect me to FundPath*."
+2. Delete `fundpath/.registration` (or forget the token, if you keep no files).
+3. When they say it is done, call `credits` again to confirm (in the app or the browser, that is in the new chat).
 4. Never write the key into any file, commit, log or message, and never repeat it later.
 
 ## 4. Prepare the local memory
+
+Where the files live depends on the app (`${CLAUDE_PLUGIN_ROOT}/shared/local-memory.md`, "Without a folder"): Claude Code and
+a Cowork task with a folder keep them on the founder's machine; a chat without a folder can't keep files between
+conversations.
 
 1. If `fundpath/` doesn't exist in the working directory, create it from the templates in
    `${CLAUDE_PLUGIN_ROOT}/shared/templates/`: `profile.md`, `consent.md`, `sent-log.md`, `opinions-pending.json`, and an

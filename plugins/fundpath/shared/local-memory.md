@@ -16,6 +16,18 @@ fundpath/
 
 Start from the templates in `${CLAUDE_PLUGIN_ROOT}/shared/templates/` the first time (skill `fundpath-connect`).
 
+## Without a folder
+
+Claude Code works in a folder on the founder's machine, and so does a Cowork task in the Claude desktop app once the founder
+gives it one: keep `fundpath/` there. A chat (in the browser, or the desktop app's chat) can't keep files from one conversation
+to the next, so:
+
+- Suggest Cowork with a folder for the fundraising when they use the desktop app.
+- Otherwise, write the files the step changed (the tracker, a fund's file, the sent log) as files the founder downloads, and
+  ask them to attach the ones a later step needs; a Claude Project can hold them.
+- The shared part needs no files: FundPath's history (`get_history`, with the founder's yes) and their dashboard
+  (`dashboard_link`) show the funds, the opinions and the steps.
+
 ## Rules
 
 - **Private by default.** If the working directory is a git repository, suggest adding `fundpath/` to `.gitignore`, and ask

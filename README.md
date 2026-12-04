@@ -16,7 +16,28 @@ then registers your company with the address the invitation reached.
 
 ## Install
 
-In Claude Code:
+FundPath works in the Claude desktop app, in Claude in your browser (claude.ai) and in Claude Code. In the app and the browser,
+plugins need a paid Claude plan; on a Team or Enterprise plan, your organisation's Owner may need to add the plugin and the
+connector.
+
+### In the Claude desktop app or in your browser (claude.ai)
+
+1. **Add the plugin.** Customize > Plugins > Add > Add marketplace: enter `JordiMaker/fundpath-for-claude`, then add
+   **FundPath**. It brings the skills.
+2. **Add FundPath's connector.** Customize > Connectors > Add > Add custom connector: name `FundPath`, URL
+   `https://fundpath-app.onrender.com/mcp`, no sign-in.
+3. **Register.** In a new chat, say "connect me to FundPath". Your Claude explains what is shared and FundPath's terms, then
+   registers your company with the work email your invitation reached. FundPath emails you a link: press **Confirm**, and your
+   Claude shows you your key, once.
+4. **Put the key in the connector.** A connector's settings can't be edited, so replace it: in Customize > Connectors, remove
+   FundPath and add it again as in step 2, this time with your key as the request header `x-api-key` (if the dialog offers
+   **API key**, choose it and send it as `x-api-key`). Then start a new chat.
+
+In the desktop app, Cowork with a folder for your fundraising works best: Claude keeps its notes there. In a chat, Claude
+can't keep files between conversations, so it gives you its files to download; your history with each fund and your dashboard
+stay in FundPath.
+
+### In Claude Code
 
 ```
 /plugin marketplace add JordiMaker/fundpath-for-claude

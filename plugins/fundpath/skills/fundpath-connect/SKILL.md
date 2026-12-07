@@ -116,8 +116,10 @@ in a few short lines each:
 5. **Their controls:** they can see everything FundPath holds (`my_data`), change their mind at any time (this file), or delete
    the history (`forget_history`). Closing the account is asked of the FundPath team.
 
-Then ask, one at a time: requests yes or no; opinions yes or no; the rest of the history yes or no; and, if yes, whether to be
-asked before each step. Write their answers in `fundpath/consent.md` with today's date. Without a yes to requests, FundPath
+Then ask, one at a time and always with `AskUserQuestion` (never as buttons written in your text, which they can't press;
+nothing chosen for them): requests yes or no; opinions yes or no; the rest of the history yes or no; and, if yes, whether to
+be asked before each step. In the Claude app, FundPath's terms card asks it in one line ("What you share with FundPath").
+Write their answers in `fundpath/consent.md` with today's date. Without a yes to requests, FundPath
 cannot propose funds: say so, and let the plugin's other skills work on their own.
 
 ## 6. When the founder asks what FundPath knows, or to delete it

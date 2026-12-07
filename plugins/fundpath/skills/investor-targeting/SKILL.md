@@ -1,6 +1,6 @@
 ---
 name: investor-targeting
-description: Build a tiered, stage- and sector-fit list of investors for a founder's raise from FundPath's investor database. Builds the founder's mandate by FundPath's rules (the round's minimums, a scoring table, the rules) and saves it on their yes, asks for leads with the opinions on the last funds, tiers the funds FundPath returns, and improves the mandate after each loop. Use when a founder asks "who should I raise from", "find investors for my startup", "which funds invest in <sector> at <stage>", "give me more funds", or wants to build or qualify a fundraising target list. Never invents firms or partners, and never searches the web for funds — every fund comes from FundPath.
+description: Build a tiered, stage- and sector-fit list of investors for a founder's raise from FundPath's investor database. Builds the founder's mandate by FundPath's rules (the round's minimums, a scoring table, the rules) and saves it on their yes, tiers the funds FundPath returns, and, before each new batch of leads, improves the mandate with what the pipeline taught. Use when a founder asks "who should I raise from", "find investors for my startup", "which funds invest in <sector> at <stage>", "give me more funds", or wants to build or qualify a fundraising target list. Never invents firms or partners, and never searches the web for funds — every fund comes from FundPath.
 allowed-tools: mcp__plugin_fundpath_fundpath__guide mcp__plugin_fundpath_fundpath__credits mcp__plugin_fundpath_fundpath__get_values
 ---
 
@@ -46,7 +46,8 @@ facts are all FundPath receives about the company; a fact left empty only switch
 ## Step 2 — Build the mandate by FundPath's rules, and save it
 
 The mandate is what FundPath looks for on the founder's behalf: the minimums, the scoring table and the rules. It comes first,
-before the funds the founder already talked to, and FundPath keeps it, so each request for leads only says how many.
+before the funds the founder already talked to, and FundPath keeps it, so each request for leads only says how many. The first
+leads come straight from it; every later batch only after Step 7, the improvement.
 
 1. Read `guide` with topics `scoring` and `rules` (and `credits` the first time): they are FundPath's current instructions,
    with examples, and they win over this summary.
@@ -79,6 +80,8 @@ FundPath must never propose a fund the founder has already approached. Once the 
 
 ## Step 4 — New leads: the founder's yes, then send
 
+0. Not the first leads? The mandate must be improved first (Step 7): what the pipeline taught since the last leads. FundPath
+   answers `error: "mandate_review"` until it is saved (or kept, `keep: true`).
 1. Call `credits` for the balance and today's limit.
 2. Read `fundpath/opinions-pending.json`: the opinions on funds of the last answer that were agreed with the founder (skill
    `investor-research`) and not sent yet. If funds of the last answer have no opinion yet, suggest judging them first: each
@@ -129,14 +132,15 @@ Output a table the founder can paste into the tracker:
 
 Then add:
 - **What was sent**: the request in one line, and the credits used and coming back.
-- **Next**: judge the A and B funds one by one with `investor-research`, then improve the mandate (Step 7).
+- **Next**: judge the A and B funds one by one with `investor-research`, then work them in the pipeline. Before the next
+  leads, improve the mandate with what the pipeline taught (Step 7).
 - **Verify-before-send reminder**: re-check each fund's current stage focus and contact preference on its own site right
   before reaching out; data older than 90 days (`dataVerifiedOn`) especially.
 
-## Step 7 — Improve the mandate after each loop's leads
+## Step 7 — Improve the mandate before each new batch of leads
 
-FundPath's loop is: work the pipeline, add new leads, improve the mandate, and back to the pipeline. Once the founder has
-judged the last leads (`next_step` says so):
+FundPath's loop is: work the pipeline, improve the mandate with what it taught, add new leads, and back to the pipeline. When
+the founder wants more funds in play (not the first time: the new mandate goes straight to the first leads):
 
 1. Read what they taught: the opinions and their reasons, the funds that passed and why, what moved fastest
    (`fundpath/funds/`, the tracker, `get_history`).
@@ -144,7 +148,7 @@ judged the last leads (`next_step` says so):
    the reason it comes from.
 3. On the founder's yes, call `save_mandate` with the new `minimums`, `scoringTable`, `rules` and `changes` (one line on what
    changed and why), and update `fundpath/request.json`. If it stays as it is, `save_mandate` with `keep: true`.
-4. Back to the pipeline (skill `pipeline-tracker`); the next leads use the new mandate.
+4. Then the new leads with it (Step 4): `get_proposals` with `count` only.
 
 ## Bilingual / China market (中文)
 

@@ -143,10 +143,11 @@ FundPath's first rule: the founder always knows the one thing they need to do to
    what you already know, draft the profile and the mandate (skill `investor-targeting`, step 2), ask only what you can't find
    (usually the round and the amount), show it for their yes and save it (`save_mandate`). If the story is fuzzy,
    `pitch-narrative` first. Then FundPath's order: the funds they already talked to, once; then the loop of working the
-   pipeline, adding new leads and improving the mandate.
+   pipeline, improving the mandate with what it taught, and adding new leads (the first leads come straight from the new
+   mandate; every later batch only after the improvement).
 3. Every FundPath answer ends with "The founder's next step": say it at the end of your reply.
 4. **The progress chart.** Every FundPath answer also carries `founderProgress`, a small text chart: the mandate and the previous
-   contacts (✓ once done), then the loop's three activities (pipeline, new leads, mandate improvements), the current one
+   contacts (✓ once done), then the loop's three activities (pipeline, mandate improvements, new leads), the current one
    marked ●, and the pipeline by stage as bars. When you finish a piece of work with FundPath, end your reply with it, as it is, in a
    code block, then the next step.
 5. **The founder's dashboard, beside the chat.** Keep one dashboard as an artifact: where they are, the key numbers, the

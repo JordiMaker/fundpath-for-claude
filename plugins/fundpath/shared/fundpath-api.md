@@ -46,7 +46,7 @@ plugin and the guide disagree, the guide wins.
 | Tool | Sends | Gets back |
 | --- | --- | --- |
 | `guide` | `topic` | the topic's text (no key needed) |
-| `next_step` | nothing | where the founder is in the five steps (the mandate, the previous contacts, then the loop: pipeline, new leads, a sharper mandate), what is known about the company, and the one thing FundPath needs from them now (in the Claude app and claude.ai, drawn as a page in the chat). Every other answer ends with the same next step |
+| `next_step` | nothing | where the founder is in the five steps (the mandate, the previous contacts, then the loop: pipeline, a sharper mandate, new leads), what is known about the company, and the one thing FundPath needs from them now (in the Claude app and claude.ai, drawn as a page in the chat). Every other answer ends with the same next step |
 | `register` | `company`, `website`, `name`, `email` (the address FundPath's invitation reached), `linkedin` (optional), `acceptTerms: true` | a `registration` token; FundPath emails the founder a link (no key needed) |
 | `register_status` | `registration` | `waiting`, `confirmed` with the `key` (given once), `delivered` or `expired` (no key needed) |
 | `credits` | nothing | balance, plan, limits, today's use, prices, and the opinions waiting to give credits back, with the date |
@@ -72,7 +72,9 @@ plugin and the guide disagree, the guide wins.
 ### `save_mandate`
 
 The mandate is what FundPath looks for on the founder's behalf. Build it first, before the funds the founder already talked to;
-after each loop's leads, improve it with what they taught. Save it only with the founder's yes.
+it goes straight to the first leads. Before each later batch of leads, improve it with what the pipeline taught (who replied,
+who passed and why, what moved fastest, the opinions): `get_proposals` answers `error: "mandate_review"` until then. Save it
+only with the founder's yes; `keep: true` if it stays as it is.
 
 - `minimums`, `scoringTable` and `rules`: as below for `get_proposals`.
 - `changes`: one line on what changed and why (for an improvement).

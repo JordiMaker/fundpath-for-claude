@@ -9,7 +9,7 @@
       "name": "fundpath",
       "source": "./plugins/fundpath",
       "description": "Sharpen the story, get the funds that fit your round from FundPath, judge them, find the person and a warm path, write the intro or the email, prepare the call and run the pipeline. A fork of fundraising-skills (MIT).",
-      "version": "1.2.0"
+      "version": "1.3.0"
     }
   ]
 }

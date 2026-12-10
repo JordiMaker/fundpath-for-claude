@@ -74,10 +74,12 @@ describes the tools, and [plugins/fundpath/shared/sharing.md](plugins/fundpath/s
 
 ## What is shared with FundPath
 
+You say yes once, at registration, and your Claude doesn't ask again before each request.
+
 - **Once, at registration:** your company's name and website, your name and work email.
-- **Each request, after you've seen it:** the round's minimums, the scoring table and rules written with you, how many funds,
-  and your opinions on the funds of the last answer.
-- **Only with a separate yes:** your steps with each fund, and their dates.
+- **Each request:** the round's minimums, the scoring table and rules written with you, how many funds, and your opinions on
+  the funds of the last answer.
+- **Only if you join the collective** (a separate box, unticked unless you tick it): your steps with each fund, and their dates.
 - **Never:** your deck, your cap table, people and contacts, email text, notes, figures beyond the minimums.
 
 FundPath never sells what you share, and never shares it with any third party without your explicit consent.

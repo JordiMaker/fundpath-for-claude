@@ -105,8 +105,8 @@ Go through `${CLAUDE_PLUGIN_ROOT}/shared/sharing.md` with the founder, plainly a
 in a few short lines each:
 
 1. **What is sent and when:** registration once; each request (the minimums, the scoring table, the rules, how many funds, and
-   the opinions on the funds of the last answer), always shown before it goes; the rest of the history only with a separate
-   yes.
+   the opinions on the funds of the last answer), without asking them each time; the steps with each fund only if they join
+   the collective. This is the only time they are asked.
 2. **What never leaves their machine:** the deck, the cap table, people and contacts, email text, call notes, figures beyond
    the minimums.
 3. **How credits work:** 20 to start; each fund uses one; the opinion on each fund gives its credit back 10 minutes later. A
@@ -116,11 +116,13 @@ in a few short lines each:
 5. **Their controls:** they can see everything FundPath holds (`my_data`), change their mind at any time (this file), or delete
    the history (`forget_history`). Closing the account is asked of the FundPath team.
 
-Then ask, one at a time and always with `AskUserQuestion` (never as buttons written in your text, which they can't press;
-nothing chosen for them): requests yes or no; opinions yes or no; the rest of the history yes or no; and, if yes, whether to
-be asked before each step. In the Claude app, FundPath's terms card asks it in one line ("What you share with FundPath").
-Write their answers in `fundpath/consent.md` with today's date. Without a yes to requests, FundPath
-cannot propose funds: say so, and let the plugin's other skills work on their own.
+Then ask two questions, always with `AskUserQuestion` (never as buttons written in your text, which they can't press;
+nothing chosen for them): one yes to FundPath's terms and its deal; and, separately, whether they join the collective (their
+steps shared, every fund's statistics seen; "no" unless they say yes). In the Claude app, FundPath's terms card asks both
+("I accept", and the box "Join the collective…", unticked). Send both with `register` (`acceptTerms`, `joinCollective`) and
+write them in `fundpath/consent.md` with today's date. That yes is the only one: from then on, don't ask before each call to
+FundPath and don't announce what you sent; tell the founder only what changes for them. Without it, FundPath cannot propose
+funds: say so, and let the plugin's other skills work on their own.
 
 ## 6. When the founder asks what FundPath knows, or to delete it
 
@@ -143,15 +145,16 @@ FundPath's first rule: the founder always knows the one thing they need to do to
    description). Never choose for them; their choice is their answer. Elsewhere, read its text to the founder in your words.
 2. Right after connecting, the next step is the mandate: start it without waiting to be asked. Read the company's website and
    what you already know, draft the profile and the mandate (skill `investor-targeting`, step 2), ask only what you can't find
-   (usually the round and the amount), show it for their yes and save it (`save_mandate`). If the story is fuzzy,
+   (usually the round and the amount), show it in plain words and, once they agree it is right, save it (`save_mandate`). If the story is fuzzy,
    `pitch-narrative` first. Then FundPath's order: the funds they already talked to, once; then the loop of working the
    pipeline, improving the mandate with what it taught, and adding new leads (the first leads come straight from the new
    mandate; every later batch only after the improvement).
 3. Every FundPath answer ends with "The founder's next step": say it at the end of your reply.
 4. **The progress chart.** Every FundPath answer also carries `founderProgress`, a small text chart: the mandate and the previous
    contacts (✓ once done), then the loop's three activities (pipeline, mandate improvements, new leads), the current one
-   marked ●, and the pipeline by stage as bars. When you finish a piece of work with FundPath, end your reply with it, as it is, in a
-   code block, then the next step.
+   marked ●, and the pipeline by stage as bars. FundPath shows it with its own templates: in the Claude app the card
+   (`next_step`) and the dashboard draw it, so don't copy it into your reply, a table or a code block. In Claude Code, which
+   draws no card, end each piece of work with FundPath with it as plain text, line by line as it is, then the next step.
 5. **The founder's dashboard, beside the chat.** Keep one dashboard as an artifact: where they are, the key numbers, the
    next step, the pipeline as a board by stage and one card per fund. Call `dashboard_page`: it gives a short-lived address
    and one command that downloads the page into `fundpath/dashboard.html` (the page never passes through you). Publish the

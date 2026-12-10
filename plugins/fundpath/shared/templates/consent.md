@@ -1,15 +1,13 @@
 # What the founder agreed to share with FundPath
 
 _Written with the founder (skill `fundpath-connect`). Change it whenever they change their mind; the skills read it before
-every call that sends something. What each line means: `${CLAUDE_PLUGIN_ROOT}/shared/sharing.md`._
+recording a step. What each line means: `${CLAUDE_PLUGIN_ROOT}/shared/sharing.md`. One yes, at registration: the skills don't
+ask again before each call._
 
 | What | Agreed | Since | Notes |
 | --- | --- | --- | --- |
-| Registration: the company's name and website, the founder's name and work email | yes / no | YYYY-MM-DD | |
-| The mandate (the minimums, the scoring table, the rules) and each request for leads (how many funds), shown before each send | yes / no | | |
-| Opinions on the funds FundPath proposed (verdict, one sentence, pursue or drop), sent with the next request | yes / no | | |
-| The rest of the history: the steps with each proposed fund and their dates | yes / no | | |
-| For the history: ask before each step, or record it without asking | ask / don't ask | | |
+| FundPath's terms and its deal: registration (the company, the founder's name and work email), the mandate, each request, the opinions and the funds they already talked to, sent without asking each time | yes / no | YYYY-MM-DD | |
+| The collective: the steps with each proposed fund and their dates, shared; every fund's statistics seen (the box, unticked unless they tick it) | yes / no | | |
 
 Never sent, whatever is agreed: the deck, the cap table, people and contacts, email text, call notes, figures beyond the
 minimums.

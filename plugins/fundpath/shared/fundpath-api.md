@@ -127,7 +127,7 @@ The card names no person. Find the right person on the fund's own team page (ski
 
 ### `contribute`: a step of the history
 
-Only with the founder's yes in `fundpath/consent.md`, only what happened, with the date it happened, and only for a fund
+Only if the founder joined the collective (`fundpath/consent.md`), never asked again before each step, only what happened, with the date it happened, and only for a fund
 FundPath proposed. It earns no credits. Kinds: `contacted`, `replied`, `deck_sent`, `meeting`, `nda`, `data_room`,
 `due_diligence`, `committed`, `passed` (with the fund's reason in `text`). Never put people's names, email text, the deck or
 the terms in `text`. A wrong step is withdrawn with `withdraw_step`.

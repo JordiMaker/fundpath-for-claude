@@ -59,7 +59,7 @@ can intro me to <fund>", "write to them", "they replied", "show my pipeline" —
 |---|---|---|
 | **[fundpath-connect](skills/fundpath-connect/SKILL.md)** | First use, or "what do you send to FundPath?" | The connection, your key, what is shared and your yes to it, the local `fundpath/` folder |
 | **[pitch-narrative](skills/pitch-narrative/SKILL.md)** | Your story is fuzzy (do this first) | A sharp one-liner, 30-sec elevator pitch, and a 6-beat round narrative the others reuse |
-| **[investor-targeting](skills/investor-targeting/SKILL.md)** | "Who should I raise from?" | A request built with you by FundPath's rules, shown before it's sent, and a tiered (A/B/C) list of the funds FundPath returns, each with why |
+| **[investor-targeting](skills/investor-targeting/SKILL.md)** | "Who should I raise from?" | A request built with you by FundPath's rules, and a tiered (A/B/C) list of the funds FundPath returns, each with why |
 | **[investor-research](skills/investor-research/SKILL.md)** | Before reaching out or taking a meeting | A fact-checked profile of one fund, from FundPath's card, its own site and its news, and your opinion of it against your mandate |
 | **[warm-path-finder](skills/warm-path-finder/SKILL.md)** | "Who do I actually talk to, and who can intro me?" | The specific partner who owns your deal, + ranked warm paths from your **own authorized data** and public sources |
 | **[fundraising-agents](skills/fundraising-agents/SKILL.md)** | Out of your own warm intros | Network-bringing channels — scouts, syndicates, accelerators, operator angels, advisors — with honest vetting |
@@ -79,15 +79,18 @@ can intro me to <fund>", "write to them", "they replied", "show my pipeline" —
 
 ## What is shared with FundPath
 
+You say yes once, at registration, and your Claude doesn't ask again before each request.
+
 - **Once, at registration:** your company's name and website, your name and work email.
-- **Each request, after you've seen it:** the minimums (round, amount, revenue status, ARR, technology readiness, country), the
-  scoring table and the rules written with you, how many funds, and your opinions on the funds of the last answer.
-- **Only with a separate yes:** the rest of the history — the steps with each fund and their dates.
+- **Each request:** the minimums (round, amount, revenue status, ARR, technology readiness, country), the scoring table and
+  the rules written with you, how many funds, and your opinions on the funds of the last answer.
+- **Only if you join the collective** (a separate box, unticked unless you tick it): the rest of the history — the steps with
+  each fund and their dates.
 - **Never:** your deck, your cap table, people and contacts, email text, notes, figures beyond the minimums.
 
 FundPath never sells what you share, and never shares it with any third party without your explicit consent. You can see
 everything it holds (`my_data`), open your private dashboard on FundPath (ask "show me my dashboard": a sign-in link goes
-to your verified email), change your mind at any time, or delete the history (`forget_history`).
+to your verified email), leave the collective at any time, or delete the history (`forget_history`).
 
 ## Credits: free, at a pace
 

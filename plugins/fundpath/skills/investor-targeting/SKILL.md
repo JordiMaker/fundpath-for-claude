@@ -74,7 +74,7 @@ FundPath must never propose a fund the founder has already approached. Once the 
 3. Show what you'll send in one line ("12 funds you already talked to: 3 open, 7 passed, 2 no reply; names and status only")
    and, on their yes, call `share_previous_contacts` with `funds` and `source` (the file's name), or `none: true`. Log it in
    `fundpath/sent-log.md`.
-4. Put the ones still `open` in the tracker (skill `pipeline-tracker`) at the stage the file shows (To contact if unknown),
+4. Put the ones still `open` in the tracker (skill `pipeline-tracker`) at the stage the file shows (Contacted if unknown),
    with `Previous contact` in `notes` and the `fundId` FundPath matched, if any; their steps stay local. The others stay out
    of play.
 
@@ -109,9 +109,9 @@ For each fund that came back:
    - **Tier A (high conviction, lead with these)**: strong on thesis, stage and ticket; the way in is checked next.
    - **Tier B (good fit, second wave)**: solid fit, weaker on one axis.
    - **Tier C (worth watching / opportunistic)**: plausible, partial fit.
-3. **Every fund proposed goes into the tracker at once** (skill `pipeline-tracker`), at stage **Proposed**, with its FundPath
+3. **Every fund proposed goes into the tracker at once** (skill `pipeline-tracker`), at stage **New leads**, with its FundPath
    ID and the next step "Judge it with the founder". Do this as soon as `get_proposals` answers, before judging.
-4. The opinion moves it: with `pursue`, to **To contact** with a next step from `guide pipeline`; with `drop`, remove its row
+4. The opinion decides: with `pursue`, it stays at **New leads**, to contact, with a next step from `guide pipeline`; with `drop`, remove its row
    (the opinion stays in `funds/<fundId>.md`).
 
 Every fund needs an opinion against the founder's mandate (skill `investor-research`) before outreach: it is how the founder

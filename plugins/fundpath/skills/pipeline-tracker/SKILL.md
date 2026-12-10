@@ -25,8 +25,8 @@ skill and the guide differ, the guide wins.
 2. Ask the founder what the guide's section 1 asks: who signs, the call times they can offer, and how many funds they want in
    play at once. Write it in `fundpath/profile.md`.
 3. Create `fundpath/fundraising-pipeline.csv` with the guide's columns (`references/pipeline-template.md` has an example), and
-   put in every fund FundPath proposed: those still without an opinion at **Proposed**, those with `pursue` at **To
-   contact**; dropped ones stay out. The funds the founder already talked to that are still open go in at the stage their
+   put in every fund FundPath proposed at **New leads**: those still without an opinion to judge, those with `pursue` to
+   contact; dropped ones stay out. The funds the founder already talked to that are still open go in at the stage their
    own file shows, with `Previous contact` in `notes` (skill `investor-targeting`, step 0). Funds the founder brings go in
    with an empty `fund_id`. A tracker that already exists (another name, such as `fundpath/pipeline.csv`, or
    other columns) moves into this file as the guide's section 1 says; ask before deleting the old one.
@@ -34,9 +34,9 @@ skill and the guide differ, the guide wins.
 
 ## Pipeline stages
 
-FundPath's stages, the same as the steps of the history: **Proposed → To contact → Contacted → Replied → Deck sent →
-Meeting → NDA signed → Data room → Due diligence → Committed**, or **Passed** at any point. Proposed is where every fund
-FundPath proposes waits for the founder's opinion: `pursue` moves it to To contact, `drop` takes it out. A fund only moves forward; it comes back
+FundPath's stages, the same as the steps of the history: **New leads → Contacted → Replied → Deck sent →
+Meeting → NDA signed → Data room → Due diligence → Committed**, or **Passed** at any point. New leads is where every fund
+FundPath proposes goes in: first it waits for the founder's opinion; `pursue` keeps it there to contact, `drop` takes it out. A fund only moves forward; it comes back
 from Passed only if the fund answers.
 
 ## Running it (ongoing)

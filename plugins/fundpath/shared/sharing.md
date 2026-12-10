@@ -48,5 +48,5 @@ else) without the founder's explicit consent. No founder and no fund ever sees a
   €2M, no revenue yet, TRL 6, Spain; the scoring table and rules below; 10 funds; and our opinions on the 8 funds of the last
   answer (5 fit, 2 partly, 1 doesn't). Go ahead?"
 - **After each call that carries company data:** one line. "Sent to FundPath: the request and 8 opinions. 10 funds came back;
-  8 credits return tomorrow." Or "Recorded in FundPath: Northwind Ventures, contacted, 2026-12-02."
+  8 credits return in 10 minutes." Or "Recorded in FundPath: Northwind Ventures, contacted, 2026-12-02."
 - Log the call in `fundpath/sent-log.md`.

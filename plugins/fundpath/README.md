@@ -92,7 +92,7 @@ to your verified email), change your mind at any time, or delete the history (`f
 ## Credits: free, at a pace
 
 FundPath charges no money. You start with 20 credits; each fund proposed uses one; your opinion on each fund (fits, partly,
-doesn't fit — honestly) gives its credit back the next day. Give your opinions and you get 20 funds every day.
+doesn't fit — honestly) gives its credit back 10 minutes later. Give your opinions and the credits keep coming back.
 
 ## Bilingual: US & China markets (中英双语)
 

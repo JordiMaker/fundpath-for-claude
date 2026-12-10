@@ -1,7 +1,7 @@
 {
   "name": "fundpath",
   "displayName": "FundPath",
-  "version": "1.3.2",
+  "version": "1.3.3",
   "description": "Founder-led fundraising with your own Claude: fundraising-skills (pitch, warm paths, warm intros, cold email, calls, pipeline), with FundPath's investor database as step one. Your Claude builds your mandate by FundPath's rules, FundPath returns the funds that fit, and, if you agree, keeps your history with each fund.",
   "author": { "name": "Amplitude Partners" },
   "homepage": "https://fundpath-app.onrender.com",

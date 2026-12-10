@@ -109,7 +109,7 @@ in a few short lines each:
    yes.
 2. **What never leaves their machine:** the deck, the cap table, people and contacts, email text, call notes, figures beyond
    the minimums.
-3. **How credits work:** 20 to start; each fund uses one; the opinion on each fund gives its credit back the next day. A
+3. **How credits work:** 20 to start; each fund uses one; the opinion on each fund gives its credit back 10 minutes later. A
    "doesn't fit" counts the same as a "fits". FundPath uses the opinions to correct how it serves, and says so openly.
 4. **What FundPath never does:** sell it, or share it with any third party (a fund, another founder, anyone else) without the
    founder's explicit consent.

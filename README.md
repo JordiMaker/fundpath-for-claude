@@ -85,7 +85,7 @@ FundPath never sells what you share, and never shares it with any third party wi
 ## Credits
 
 FundPath charges no money. You start with 20 credits. Each fund proposed uses one, and your opinion on that fund gives it back
-the next day.
+10 minutes later.
 
 ## License
 

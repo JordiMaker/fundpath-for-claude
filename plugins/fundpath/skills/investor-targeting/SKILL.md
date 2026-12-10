@@ -85,7 +85,7 @@ FundPath must never propose a fund the founder has already approached. Once the 
 1. Call `credits` for the balance and today's limit.
 2. Read `fundpath/opinions-pending.json`: the opinions on funds of the last answer that were agreed with the founder (skill
    `investor-research`) and not sent yet. If funds of the last answer have no opinion yet, suggest judging them first: each
-   opinion gives a credit back tomorrow.
+   opinion gives a credit back 10 minutes later.
 3. **Show the request in plain words and wait for the yes** (the format is in `shared/sharing.md`): the mandate as saved, in
    one line, how many funds, and the opinions it carries (how many fit, partly, don't). Ask for 5 to 10 funds the founder will
    actually look at soon. Nothing else about the company is sent.
@@ -95,9 +95,9 @@ FundPath must never propose a fund the founder has already approached. Once the 
 5. Read the answer's `opinions`: move the `taken` ones out of `opinions-pending.json` and mark them sent in each
    `funds/<fundId>.md`; tell the founder about any `refused` one and fix it with them.
 6. Tell the founder in one line what was sent and what came back ("Sent: the request and 8 opinions. 10 funds came back;
-   8 credits return tomorrow."), and log it in `fundpath/sent-log.md`.
+   8 credits return in 10 minutes."), and log it in `fundpath/sent-log.md`.
 7. If no fund comes back, or `more` is false, say so and loosen the mandate with the founder (Step 7) before asking again.
-   `error: "credits"`: the opinions on the funds already received bring credits back tomorrow.
+   `error: "credits"`: the opinions on the funds already received bring credits back 10 minutes later.
 
 ## Step 5 — Qualify and tier
 

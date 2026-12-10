@@ -34,8 +34,8 @@ plugin and the guide disagree, the guide wins.
 ## Credits: the opinion on each fund pays for the next
 
 - A registered company starts with 20 credits. Each fund proposed uses 1. No daily limit: as many funds as the credits pay for (guide credits has today's numbers).
-- The first opinion on each proposed fund gives its credit back **the next day (UTC)**, once per fund. A robot that gives its
-  opinions gets 20 funds every day; one that doesn't runs out after its first 20.
+- The first opinion on each proposed fund gives its credit back **10 minutes later**, once per fund. A robot that gives its
+  opinions keeps getting funds (with 20 credits, about one every 30 seconds); one that doesn't runs out after its first 20.
 - "Doesn't fit" gives the credit back just as "fits" does. Only honest opinions help the founder: FundPath uses them to
   correct how it serves.
 - Nothing else costs or earns credits: the guide, the values, the cards, the news and the history are free. Buying credits is
@@ -96,7 +96,7 @@ becomes the mandate as sent. Without a mandate the answer is `error: "mandate"`.
 - Each fund comes with `fundId`, `name`, `type`, `hq`, `website`, `score` (0–100), `points`, `why` (each field, the value
   that matched and its points) and `dataVerifiedOn` (when FundPath last verified it).
 - The answer's `opinions` says which were `taken`, which were `refused` (with `error` and `message`), how many credits come
-  back (`creditsBack`) and on which day (`backOn`).
+  back (`creditsBack`) and at what time (`backAt`, 10 minutes after the opinion).
 - A fund proposed once is never proposed again. If `more` is false, loosen the mandate with the founder (`save_mandate`) before asking again.
 
 ### An opinion
@@ -155,7 +155,7 @@ Every answer carries `error` and `message`. Tell the founder the message in plai
 | --- | --- |
 | `key` | No key, or a wrong one: run the `fundpath-connect` skill |
 | `not_invited` | FundPath is by invitation, to one email: register with the exact address the invitation reached; without one, or if it expired, the founder asks the FundPath team |
-| `credits` | The balance is used up: send the opinions on the funds already received; their credits come back the next day |
+| `credits` | The balance is used up: send the opinions on the funds already received; their credits come back 10 minutes later |
 | `limit` | Today's limit is used up: wait until tomorrow (UTC) |
 | `rate` | Too many calls this minute, only before the company is registered: wait a minute, or register |
 | `table` | The scoring table has no usable field: check the values with `get_values` |

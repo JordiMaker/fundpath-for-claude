@@ -133,6 +133,14 @@ FundPath proposed. It earns no credits. Kinds: `contacted`, `replied`, `deck_sen
 no; their reason in `text`: it moves to Passed and leaves the funds in play). Never put people's names, email text, the deck or
 the terms in `text`. A wrong step is withdrawn with `withdraw_step`.
 
+### Test mode and `record_test_message`
+
+When an answer carries `testMode`, the account is in test mode: nothing may reach a real fund. Read `guide testing`. Every
+message to a fund goes by email to `testMode.inbox`, subject `testMode.subjectPrefix` + the subject, starting with the
+"SIMULATED MESSAGE" block and the fund's card (and the way in it would have used); a reply from that inbox naming a fund is that
+fund's answer. Record each simulated message, sent (`direction: out`) and received (`direction: in`), with
+`record_test_message` (`fundId`, `direction`, `channel`, `subject`, `text`, `on`). Outside test mode it is refused.
+
 ### `dashboard_link`: the founder's dashboard
 
 When the founder asks to see their dashboard. FundPath emails a sign-in link to the company's verified address, never to

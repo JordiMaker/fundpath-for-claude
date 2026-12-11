@@ -129,7 +129,8 @@ The card names no person. Find the right person on the fund's own team page (ski
 
 Only if the founder joined the collective (`fundpath/consent.md`), never asked again before each step, only what happened, with the date it happened, and only for a fund
 FundPath proposed. It earns no credits. Kinds: `contacted`, `replied`, `deck_sent`, `meeting`, `nda`, `data_room`,
-`due_diligence`, `committed`, `passed` (with the fund's reason in `text`). Never put people's names, email text, the deck or
+`due_diligence`, `committed`, `passed` (the fund said no; its reason in `text`), `let_go` (the founder let it go without a
+no; their reason in `text`: it moves to Passed and leaves the funds in play). Never put people's names, email text, the deck or
 the terms in `text`. A wrong step is withdrawn with `withdraw_step`.
 
 ### `dashboard_link`: the founder's dashboard

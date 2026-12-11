@@ -81,6 +81,7 @@ with the date it happened. Don't ask before each step: that was agreed once, at 
 | NDA signed · data room opened · due diligence started | `nda` · `data_room` · `due_diligence` |
 | A term sheet or a commitment | `committed` |
 | The fund said no | `passed` (`text`: its reason, in its own words if it gave one) |
+| The founder lets the fund go without a no | `let_go` (`text`: the founder's reason, e.g. "no answer after three messages") |
 
 1. Call `contribute` with `kind`, `fundId`, `on` (YYYY-MM-DD, the day it happened) and `text` when the table asks for it.
    Never put people's names, email text, the deck or the terms in it. It earns no credits.
@@ -96,8 +97,9 @@ with the date it happened. Don't ask before each step: that was agreed once, at 
    change such as "not investing"). Fold it into the row's notes and the next action.
 
 A fund the founder dropped (an opinion with `drop`, skill `investor-research`) never enters the pipeline. A fund the founder
-lets go after the guide's follow-ups moves to **Passed** with "let go by the founder"; that is not a `passed` step, because
-the fund didn't say no.
+lets go (after the guide's follow-ups, or because it no longer fits) moves to **Passed** with the founder's reason, and leaves
+the funds in play: record it as `let_go`, never `passed`, because the fund didn't say no. If the fund answers later, record
+`replied` and it comes back into play.
 
 ## Momentum coaching (the point of tracking)
 

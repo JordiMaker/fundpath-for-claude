@@ -26,9 +26,19 @@ You do **not** have a reliable investor database in your weights. FundPath does.
   come later; for now FundPath is step one.
 - If FundPath returns few funds, say so and change the request with the founder. A short true list beats a long fabricated one.
 
-## Step 1 — Profile the raise (ask, don't assume)
+## Step 1 — Profile the raise: draft first, ask after
 
-Complete `fundpath/profile.md` with the founder. If something is missing, ask.
+Never open with questions. First do the work, then show it, then ask:
+
+- **Research the company yourself**: its website and the product or app it presents there, the web, its news and LinkedIn.
+- **Read what the founder shares**: a pitch deck, a one-pager, a financial model or any document. Extract its facts first; they
+  win over what you found on the web.
+- **Draft `fundpath/profile.md` and the whole mandate card** (Step 2: the minimums, the scoring table and the rules), every
+  field filled, each with where it comes from or marked as your estimate.
+- **Show it as "This is what I would put"**, in the chat and on the dashboard artifact (`dashboard_page`).
+- **Only then ask** the founder to confirm, correct and add. Ask about a field only when nothing you read gives even an estimate.
+
+The profile covers:
 
 1. **One-liner**: what you do, for whom, the wedge.
 2. **Stage & round**: pre-seed / seed / Series A / Series B+; how much you're raising (in euros); how much is committed. (See
@@ -52,7 +62,7 @@ leads come straight from it; every later batch only after Step 7, the improvemen
 1. Read `guide` with topics `scoring` and `rules` (and `credits` the first time): they are FundPath's current instructions,
    with examples, and they win over this summary.
 2. Call `get_values` (free) for the values FundPath's funds use per filter. Use only those values, written exactly as listed.
-3. Draft, from the profile:
+3. Draft, from the profile (never ask the founder to fill the table: you draft it, they correct it):
    - **the scoring table** (how FundPath values funds for this company): investor type, stage, investment focus, geography,
      ticket (euro thresholds on the maximum ticket) and thesis (terms), each with its ideal and similar values and their points,
      and a one-line why per field;

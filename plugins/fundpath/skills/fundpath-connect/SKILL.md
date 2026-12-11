@@ -11,6 +11,16 @@ FundPath supplies this plugin's investors through its MCP server `fundpath` (see
 none, explains what is shared and records the founder's agreement, and prepares the local memory
 (`${CLAUDE_PLUGIN_ROOT}/shared/local-memory.md`).
 
+**Language.** Speak English and write everything in English (replies, the dashboard, drafts), unless the founder asks for
+another language; then switch everything to it.
+
+**Research before you ask.** Before asking the founder anything about their company, research it yourself: its website and
+the product or app it presents there, the web, its news and LinkedIn. Show what you found as the company's card on the
+dashboard (`dashboard_page` with `company`, below), then ask only what you couldn't find.
+
+**One artifact, always beside the chat**, from your first answer: the founder's dashboard (point 5 of step 5). The chat is for
+what to do and the questions; what you found goes in the artifact, never as a wall of text.
+
 ## 1. Check the connection
 
 1. Look at the FundPath tools you have.
@@ -143,7 +153,7 @@ FundPath's first rule: the founder always knows the one thing they need to do to
    button with their next step. In Claude Code, which draws no page, give the founder buttons with AskUserQuestion: one
    question (the next step's title, with what is already known), and the options `next_step` lists (`next.options`: label and
    description). Never choose for them; their choice is their answer. Elsewhere, read its text to the founder in your words.
-2. Right after connecting, the next step is the mandate: start it without waiting to be asked. Read the company's website and
+2. Right after connecting, the next step is the mandate: start it without waiting to be asked. From your research (above) and
    what you already know, draft the profile and the mandate (skill `investor-targeting`, step 2), ask only what you can't find
    (usually the round and the amount), show it in plain words and, once they agree it is right, save it (`save_mandate`). If the story is fuzzy,
    `pitch-narrative` first. Then FundPath's order: the funds they already talked to, once; then the loop of working the
@@ -155,13 +165,16 @@ FundPath's first rule: the founder always knows the one thing they need to do to
    marked ●, and the pipeline by stage as bars. FundPath shows it with its own templates: in the Claude app the card
    (`next_step`) and the dashboard draw it, so don't copy it into your reply, a table or a code block. In Claude Code, which
    draws no card, end each piece of work with FundPath with it as plain text, line by line as it is, then the next step.
-5. **The founder's dashboard, beside the chat.** Keep one dashboard as an artifact: where they are, the key numbers, the
-   next step, the pipeline as a board by stage and one card per fund. Call `dashboard_page`: it gives a short-lived address
+5. **The founder's dashboard, always beside the chat.** One artifact from your first answer: where they are, **Now** (`now`:
+   what is live at this point of the conversation, a title and a few points), the next step, the company's card (`company`:
+   what your research found, with its sources and `toConfirm`), the key numbers, the pipeline as a board by stage and one card
+   per fund. Before the company registers, `dashboard_page` works through the personal link and gives the page inline. Call
+   `dashboard_page` with `company` and `now` every time: it gives a short-lived address
    and one command that downloads the page into `fundpath/dashboard.html` (the page never passes through you). Publish the
    file as an artifact with your artifact tool, titled as the answer says, and write its id in `fundpath/dashboard.json`.
-   After every run that changes the pipeline (every answer says so), download it again and update that same artifact before
+   After every step (your research, registering, the mandate, a request, opinions, steps), download it again and update that same artifact before
    you end. Without an artifact tool, `open fundpath/dashboard.html`. In claude.ai or the Claude app, `inline: true`.
-6. **Two buttons, always there once the pipeline has funds:** **See my pipeline** and **See the fund cards**. Both update
+6. **Two buttons, only once the pipeline has funds** (before that there is nothing to see, and the dashboard shows them grey): **See my pipeline** and **See the fund cards**. Both update
    and open the dashboard: its board and its cards. In Claude Code, offer them in the same AskUserQuestion as the step's
    options: `next.options` already lists them, four at most. Where no page can be shown, `show_pipeline` and `fund_cards`
    give the same in text.

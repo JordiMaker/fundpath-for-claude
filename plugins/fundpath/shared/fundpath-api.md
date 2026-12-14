@@ -102,11 +102,15 @@ becomes the mandate as sent. Without a mandate the answer is `error: "mandate"`.
 ### An opinion
 
 ```json
-{ "fundId": "801", "verdict": "fits", "reason": "Seed climate fund in Spain, ticket covers a third of our round.", "decision": "pursue" }
+{ "fundId": "801", "verdict": "fits", "reason": "Seed climate fund in Spain, ticket covers a third of our round.", "decision": "pursue",
+  "sources": [{ "url": "https://northwind.vc/about", "on": "2026-12-14", "what": "Stage and ticket" }],
+  "corrections": [{ "field": "ticket", "cardSays": "up to €1.5M", "sourceSays": "€0.5–5M", "url": "https://northwind.vc/about" }] }
 ```
 
 - `verdict`: `fits`, `partly` or `no_fit`, against the founder's mandate (their round and what they need).
 - `reason`: one sentence of at least four words on why. Empty or repeated reasons are refused.
+- `sources`: required. What you checked outside the card (the fund's website or a news item): `url`, `on` (the day it was published or you read it) and `what`. An opinion without one is refused: check the fund first.
+- `corrections`: where the card was wrong or old, one item per fact (`field`, `cardSays`, `sourceSays`, `url`).
 - `decision`: `pursue` or `drop`. A pursued fund gets news (`get_updates`); a dropped one is never proposed again.
 - Only for a fund FundPath proposed to this company. The first opinion on a fund gives its credit back; a later one updates
   the opinion but gives nothing.

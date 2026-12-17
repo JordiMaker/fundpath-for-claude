@@ -35,13 +35,16 @@ Never open with questions. First do the work, then show it, then ask:
   win over what you found on the web.
 - **Draft `fundpath/profile.md` and the whole mandate card** (Step 2: the minimums, the scoring table and the rules), every
   field filled, each with where it comes from or marked as your estimate.
-- **Show it as "This is what I would put"**, in the chat and on the dashboard artifact (`dashboard_page`).
-- **Only then ask** the founder to confirm, correct and add. Ask about a field only when nothing you read gives even an estimate.
+- **Show it as "This is what I would put"**, the result and not the method: in the chat, five lines at most (the round, the
+  sectors, the markets, the investor types you will look for and who is left out), in plain words; the whole card goes on the
+  dashboard artifact (`dashboard_page`), without points.
+- **Only then ask** the founder to confirm and correct, with at most three questions about facts they know, the one that
+  changes the results most first. Ask about a field only when nothing you read gives even an estimate.
 
 The profile covers:
 
 1. **One-liner**: what you do, for whom, the wedge.
-2. **Stage & round**: pre-seed / seed / Series A / Series B+; how much you're raising (in euros); how much is committed. (See
+2. **Stage & round**: pre-seed / seed / Series A / Series B+ (or FOAK, a first-of-a-kind plant, or project finance); how much you're raising (in euros); how much is committed. (See
    `references/stage-map.md` for what each stage means for targeting.)
 3. **Sector / category** + business model. See `references/sector-taxonomy.md`.
 4. **Geography**: where you're based, where you can take money from, your target markets.
@@ -68,7 +71,8 @@ leads come straight from it; every later batch only after Step 7, the improvemen
      and a one-line why per field;
    - **the rules** (who cannot take part in this round): investor types, stages and far sectors ruled out, competitors, the
      minimum ticket as a share of the round, each with its reason.
-4. Show both to the founder as two short tables (field, what scores or rules out, why) and change them as they ask.
+4. Tell the founder in plain words which investors you will look for and which you will leave out, and change it as they
+   ask. Never show the scoring table or the points unless they ask for them.
 5. Once they agree it is right, call `save_mandate` with `minimums`, `scoringTable` and `rules` (free), save the same to
    `fundpath/request.json`, and log it in `fundpath/sent-log.md`. Their permission to send it was given at registration:
    don't ask again, and don't announce the save.

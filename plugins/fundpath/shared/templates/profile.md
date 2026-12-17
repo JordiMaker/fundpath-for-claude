@@ -17,7 +17,7 @@ _Updated: YYYY-MM-DD. FundPath receives only the minimums below, and the scoring
 
 ## The round
 
-- Round: Pre-seed | Seed | Series A | Series B+
+- Round: Pre-seed | Seed | Series A | Series B+ | FOAK | Project finance
 - Amount (EUR):
 - Already committed:
 - Use of funds:

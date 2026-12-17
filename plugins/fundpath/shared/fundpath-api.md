@@ -86,7 +86,7 @@ only with the founder's yes; `keep: true` if it stays as it is.
 With a mandate saved, send only `count` and the `opinions`: FundPath uses the mandate. A request that brings its own table
 becomes the mandate as sent. Without a mandate the answer is `error: "mandate"`.
 
-- `minimums`: only what the rules need. `round` (Pre-seed, Seed, Series A, Series B+), `amountEur`, `revenueStatus`,
+- `minimums`: only what the rules need. `round` (Pre-seed, Seed, Series A, Series B+, FOAK, Project finance), `amountEur`, `revenueStatus`,
   `arrEur`, `trl`, `country`. Anything else is dropped by FundPath, so never send more.
 - `scoringTable`: `{ "fields": [ … ] }`, written with the founder (guide `scoring`), with values from `get_values`.
 - `rules`: `{ "filters": [ … ], "typesOut", "stagesOut", "farSectors", "competitors", "minTicketShareOfRound", "alsoIn" }`
@@ -172,6 +172,7 @@ Every answer carries `error` and `message`. Tell the founder the message in plai
 | `limit` | Today's limit is used up: wait until tomorrow (UTC) |
 | `rate` | Too many calls this minute, only before the company is registered: wait a minute, or register |
 | `table` | The scoring table has no usable field: check the values with `get_values` |
+| `contacts` | Leads asked for before the founder said which funds they already talked to: ask them, then `share_previous_contacts` (the funds, or `none: true` only if they said none) |
 | `mandate` | No mandate saved yet: build it with the founder and save it with `save_mandate` (or there is none to keep) |
 | `no_email` | FundPath has no verified email for this company, so the dashboard link can't be sent: the founder asks the FundPath team |
 | `not_proposed` | That fund was not proposed to this company: only proposed funds have a card, an opinion or a history |
